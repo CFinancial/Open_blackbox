@@ -216,6 +216,12 @@
   Promise.all(["100px Anton", "800 20px Montserrat"].map(f => document.fonts.load(f))).then(ajustar);
   window.addEventListener("resize", ajustar);
 
+  // Rótulo de los archivos adicionales de un recurso, según su tipo
+  function etiquetaArchivo(a) {
+    const ext = a.split(".").pop().toLowerCase();
+    return { py: "Descargar script", xlsx: "Descargar Excel", xlsm: "Descargar Excel", pdf: "Descargar PDF", csv: "Descargar datos" }[ext] || "Descargar archivo";
+  }
+
   function el(tag, props = {}, hijos = []) {
     const x = document.createElement(tag);
     Object.assign(x, props);
@@ -246,7 +252,7 @@
       const acciones = el("div", { className: "acciones" });
       r.archivos.forEach((a, j) => acciones.append(el("a", {
         href: a, download: "", className: j === 0 ? "principal" : "",
-        textContent: r.archivos.length > 1 ? a.split("/").pop() : "Descargar"
+        textContent: j === 0 ? "Descargar" : etiquetaArchivo(a)
       })));
       Object.entries(r.enlaces).forEach(([k, url]) => acciones.append(el("a", { href: url, textContent: ETIQUETAS[k] || k, target: "_blank", rel: "noopener" })));
       acciones.append(el("a", { href: r.pagina, textContent: "Página del recurso" }));
