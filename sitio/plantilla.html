@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open_blackbox · BlackMint Finance</title>
+<meta name="description" content="Plantillas Excel, modelos y herramientas financieras de BlackMint Finance, con sus supuestos a la vista.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --negro: #000000;
+    --tinta: #0A0A0A;
+    --blanco: #F5F5F5;
+    --rojo: #C2362B;
+    --gris: #A8A8A8;
+    --gris-medio: #6E6E6E;
+    --linea: #262626;
+    --margen: clamp(20px, 5vw, 72px);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  html { background: var(--tinta); }
+  body { color: var(--blanco); font-family: "Montserrat", system-ui, sans-serif; font-weight: 400; overflow-x: hidden; }
+  a { color: inherit; }
+  .may { text-transform: uppercase; letter-spacing: 0.16em; }
+
+  /* Portada: la foto arma el espacio y el título se monta sobre su base, cortado por el borde */
+  .portada { position: relative; min-height: min(92vh, 980px); background: var(--negro); overflow: hidden; display: flex; flex-direction: column; }
+  .foto { position: absolute; inset: 0; background: var(--negro) 50% 35% / cover no-repeat; filter: grayscale(1) contrast(1.12) brightness(0.58); }
+  .sup { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 28px var(--margen); border-bottom: 1px solid rgba(245, 245, 245, 0.28); }
+  .logo { font-size: 17px; line-height: 1; white-space: nowrap; }
+  .logo b { font-weight: 600; } .logo span { font-weight: 300; }
+  .sup .may { font-size: 11px; font-weight: 500; }
+  .sello {
+    position: absolute;
+    top: clamp(96px, 16vh, 160px);
+    right: var(--margen);
+    transform: rotate(-4deg);
+    border: 1px solid var(--blanco);
+    padding: 10px 16px 9px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: center;
+  }
+  .titulo {
+    position: relative;
+    margin-top: auto;
+    font-family: "Anton", sans-serif;
+    font-weight: 400;
+    line-height: 0.86;
+    white-space: nowrap;
+    text-transform: uppercase;
+    margin-left: calc(var(--margen) - 0.04em);
+    margin-bottom: -0.035em;
+    font-size: 19vw;
+    filter: url(#desgaste);
+  }
+  .titulo .guion { display: inline-block; width: 0.3em; height: 0.075em; margin: 0 0.035em; background: var(--rojo); vertical-align: baseline; }
+  .titulo .linea { display: inline; }
+
+  /* Presentación */
+  .presentacion { display: grid; grid-template-columns: 1fr minmax(240px, 34%); border-top: 1px solid var(--linea); }
+  .presentacion > div { padding: clamp(32px, 5vw, 64px) var(--margen); }
+  .presentacion > div + div { border-left: 1px solid var(--linea); display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; }
+  .tesis { max-width: 680px; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.6; font-weight: 400; color: var(--blanco); }
+  .tesis + .tesis { margin-top: 18px; color: var(--gris); font-size: clamp(15px, 1.3vw, 17px); }
+  .autor { font-size: clamp(18px, 1.8vw, 24px); font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.2; }
+  .presentacion .logo { font-size: 15px; color: var(--gris); }
+
+  /* Índice de recursos */
+  .indice { border-top: 1px solid var(--linea); }
+  .cabecera { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 16px 32px; padding: 28px var(--margen); border-bottom: 1px solid var(--linea); }
+  .cabecera .may { font-size: 11px; font-weight: 600; color: var(--gris); }
+  .filtros { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+  .filtros button {
+    background: none; border: 0; padding: 4px 0; cursor: pointer;
+    font: 500 11px/1.4 "Montserrat", sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gris-medio);
+  }
+  .filtros button[aria-pressed="true"] { color: var(--blanco); box-shadow: inset 0 -1px 0 var(--blanco); }
+  .filtros button:focus-visible, .acciones a:focus-visible { outline: 1px solid var(--blanco); outline-offset: 4px; }
+
+  .fila {
+    display: grid;
+    grid-template-columns: clamp(56px, 7vw, 110px) 1fr minmax(180px, 22%);
+    gap: clamp(16px, 3vw, 48px);
+    padding: clamp(28px, 3.4vw, 44px) var(--margen);
+    border-bottom: 1px solid var(--linea);
+  }
+  .fila .num { font-family: "Anton", sans-serif; font-size: clamp(30px, 3vw, 42px); line-height: 1; color: var(--gris-medio); }
+  .fila .datos { font-size: 11px; font-weight: 500; color: var(--gris); margin-bottom: 12px; }
+  .fila h2 { font-family: "Anton", sans-serif; font-weight: 400; font-size: clamp(30px, 3.4vw, 48px); line-height: 1; text-transform: uppercase; }
+  .fila p { margin-top: 14px; max-width: 640px; font-size: 15px; line-height: 1.6; color: var(--gris); }
+  .acciones { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding-top: 4px; }
+  .acciones a { text-decoration: none; font: 600 11px/1.4 "Montserrat", sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gris); }
+  .acciones a.principal { color: var(--blanco); box-shadow: inset 0 -1px 0 var(--blanco); padding-bottom: 3px; }
+  .acciones a:hover { color: var(--blanco); }
+
+  .vacio { padding: clamp(56px, 8vw, 120px) var(--margen); border-bottom: 1px solid var(--linea); }
+  .vacio .grande { font-family: "Anton", sans-serif; font-size: clamp(40px, 6vw, 88px); line-height: 1; text-transform: uppercase; }
+  .vacio .may { margin-top: 18px; font-size: 11px; font-weight: 500; color: var(--gris); }
+
+  footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; padding: clamp(36px, 5vw, 64px) var(--margen); }
+  footer .autor { font-size: clamp(16px, 1.5vw, 20px); }
+  footer .logo { margin-top: 10px; font-size: 14px; color: var(--gris); }
+  .licencia { max-width: 520px; font-size: 13px; line-height: 1.7; color: var(--gris); }
+
+  @media (max-width: 760px) {
+    .portada { min-height: 88vh; }
+    .foto { background-position: 27% 35%; }
+    .sup .may { display: none; }
+    .titulo { line-height: 0.98; }
+    .titulo .linea { display: block; }
+    .presentacion { grid-template-columns: 1fr; }
+    .presentacion > div + div { border-left: 0; border-top: 1px solid var(--linea); }
+    .fila { grid-template-columns: 44px 1fr; }
+    .acciones { grid-column: 2; flex-direction: row; flex-wrap: wrap; gap: 10px 22px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Desgaste de concreto leve: marcas sólidas oscuras dentro de la letra, que sigue opaca -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="desgaste" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.05 0.07" numOctaves="5" seed="7" result="ruido"/>
+    <feColorMatrix in="ruido" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 34 -24.4" result="marcas"/>
+    <feComposite in="marcas" in2="SourceAlpha" operator="in" result="marcasLetra"/>
+    <feFlood flood-color="#1E1E1E"/>
+    <feComposite in2="marcasLetra" operator="in" result="manchas"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="manchas"/></feMerge>
+  </filter>
+</svg>
+
+<header class="portada">
+  <div class="foto" id="foto" role="img" aria-label="Diego Muñoz Farías"></div>
+  <div class="sup">
+    <div class="logo"><b>Black</b><span>Mint</span></div>
+    <div class="may">Archivo de recursos financieros</div>
+  </div>
+  <div class="sello may">Archivo abierto<br><span id="sello-n"></span></div>
+  <h1 class="titulo" id="titulo"><span id="titulo-texto"><span class="linea">Open<span class="guion" aria-label="_"></span></span><span class="linea">blackbox</span></span></h1>
+</header>
+
+<section class="presentacion">
+  <div>
+    <p class="tesis">Un modelo financiero llega al comité como una caja negra. El resultado ocupa la primera hoja, mientras los supuestos quedan en una pestaña oculta, porque el archivo se armó para la presentación. Me parece una manera muy eficiente de aprobar cifras sin revisarlas.</p>
+    <p class="tesis">Este archivo reúne plantillas, modelos y herramientas con los supuestos a la vista, para seguir cada cifra hasta el dato que la origina antes de llevarla a una decisión (la reunión dura más, eso sí).</p>
+    <p class="tesis">Cada recurso trae el problema que resuelve, el procedimiento de uso, los supuestos y sus límites.</p>
+  </div>
+  <div>
+    <div class="autor">Diego Muñoz Farías</div>
+    <div class="logo"><b>Black</b><span>Mint</span> Finance</div>
+  </div>
+</section>
+
+<main class="indice">
+  <div class="cabecera">
+    <div class="may" id="conteo">Índice</div>
+    <nav class="filtros" id="filtros" aria-label="Filtrar por tema"></nav>
+  </div>
+  <section id="lista" aria-live="polite"></section>
+  <section class="vacio" id="vacio" hidden>
+    <div class="grande">Los primeros recursos<br>están en preparación</div>
+    <div class="may">Plantillas Excel · Modelos · Herramientas web · Estándares</div>
+  </section>
+</main>
+
+<footer>
+  <div>
+    <div class="autor">Diego Muñoz Farías</div>
+    <div class="logo"><b>Black</b><span>Mint</span> Finance</div>
+  </div>
+  <p class="licencia">Recursos bajo licencia CC BY-NC 4.0, con permiso para usarlos en el trabajo de empresas y asesorías. No se permite venderlos. Los supuestos de cada recurso deben ajustarse a los datos de cada empresa antes de usar sus resultados. <a href="{{URL_REPO}}">Repositorio en GitHub</a>.</p>
+</footer>
+
+<script>
+  const RECURSOS = {{DATOS}};
+  const TEMAS = {{TEMAS}};
+  const FOTO = "{{FOTO}}";
+  const ETIQUETAS = { linkedin: "Post", newsletter: "Newsletter", artefacto: "Abrir en línea" };
+  const lista = document.getElementById("lista");
+  const filtros = document.getElementById("filtros");
+  const n = RECURSOS.length;
+  let temaActivo = "todos";
+
+  if (FOTO) document.getElementById("foto").style.backgroundImage = `url("${FOTO}")`;
+  document.getElementById("sello-n").textContent = n === 0 ? "En preparación" : n === 1 ? "1 recurso" : `${n} recursos`;
+  document.getElementById("conteo").textContent = n === 0 ? "Índice" : `Índice · ${String(n).padStart(2, "0")}`;
+
+  // El título se ajusta para que el borde derecho corte la última letra
+  function ajustar() {
+    const t = document.getElementById("titulo");
+    const texto = document.getElementById("titulo-texto");
+    const vw = document.documentElement.clientWidth;
+    const lineas = [...t.querySelectorAll(".linea")];
+    const dosLineas = getComputedStyle(lineas[0]).display === "block";
+    t.style.fontSize = "100px";
+    const ancho = dosLineas
+      ? Math.max(...lineas.map(l => { l.style.display = "inline-block"; const w = l.getBoundingClientRect().width; l.style.display = ""; return w; }))
+      : texto.getBoundingClientRect().width;
+    const margen = t.getBoundingClientRect().left;
+    t.style.fontSize = (100 * (vw - margen) * 1.03 / ancho) + "px";
+  }
+  Promise.all(["100px Anton", "800 20px Montserrat"].map(f => document.fonts.load(f))).then(ajustar);
+  window.addEventListener("resize", ajustar);
+
+  function el(tag, props = {}, hijos = []) {
+    const x = document.createElement(tag);
+    Object.assign(x, props);
+    hijos.forEach(h => x.append(h));
+    return x;
+  }
+
+  function pintarFiltros() {
+    const presentes = Object.keys(TEMAS).filter(t => RECURSOS.some(r => r.tema === t));
+    if (presentes.length < 2) { filtros.hidden = true; return; }
+    [["todos", "Todos"], ...presentes.map(t => [t, TEMAS[t]])].forEach(([id, nombre]) => {
+      const b = el("button", { type: "button", textContent: nombre });
+      b.setAttribute("aria-pressed", id === temaActivo);
+      b.onclick = () => {
+        temaActivo = id;
+        filtros.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+        pintarLista();
+      };
+      filtros.append(b);
+    });
+  }
+
+  function pintarLista() {
+    lista.replaceChildren();
+    document.getElementById("vacio").hidden = n > 0;
+    RECURSOS.forEach((r, i) => {
+      if (temaActivo !== "todos" && r.tema !== temaActivo) return;
+      const acciones = el("div", { className: "acciones" });
+      r.archivos.forEach((a, j) => acciones.append(el("a", {
+        href: a, download: "", className: j === 0 ? "principal" : "",
+        textContent: r.archivos.length > 1 ? a.split("/").pop() : "Descargar"
+      })));
+      Object.entries(r.enlaces).forEach(([k, url]) => acciones.append(el("a", { href: url, textContent: ETIQUETAS[k] || k, target: "_blank", rel: "noopener" })));
+      acciones.append(el("a", { href: r.github, textContent: "Ver supuestos", target: "_blank", rel: "noopener" }));
+      lista.append(el("article", { className: "fila" }, [
+        el("div", { className: "num", textContent: String(i + 1).padStart(2, "0") }),
+        el("div", {}, [
+          el("div", { className: "datos may", textContent: `${r.temaNombre} · ${r.tipo} · ${r.nivel} · v${r.version}` }),
+          el("h2", { textContent: r.titulo }),
+          el("p", { textContent: r.resumen })
+        ]),
+        acciones
+      ]));
+    });
+  }
+
+  pintarFiltros();
+  pintarLista();
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# Ficha de recurso. Copiar esta carpeta a la carpeta del tipo
+# (plantillas-excel/, modelos/, herramientas-web/ o estandares/)
+# con el nombre del recurso en minúsculas y con guiones, sin tildes ni ñ.
+# Ejemplo: plantillas-excel/flujo-caja-13-semanas/
+
+titulo: Flujo de caja a 13 semanas
+tipo: plantilla-excel        # plantilla-excel | modelo | herramienta-web | estandar
+tema: tesoreria              # tesoreria | presupuesto | precios | costos | financiamiento | valoracion | planificacion | control
+nivel: basico                # basico | intermedio | avanzado
+resumen: Proyección semanal de cobros y pagos para anticipar necesidades de financiamiento de corto plazo.
+version: 1.0.0
+fecha: 2026-12-09            # fecha de la versión, AAAA-MM-DD
+estado: borrador             # borrador | publicado. Solo los publicados entran al catálogo
+licencia: CC-BY-NC-4.0       # CC-BY-NC-4.0, con el permiso adicional de LICENSE.md
+archivos:                    # archivos de esta carpeta que se ofrecen para descargar
+  - flujo-caja-13-semanas.xlsx
+enlaces:                     # opcionales, se pueden dejar vacíos
+  linkedin:
+  newsletter:
+  artefacto:

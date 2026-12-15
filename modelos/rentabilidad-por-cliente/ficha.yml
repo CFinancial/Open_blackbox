@@ -1,0 +1,15 @@
+titulo: Rentabilidad por cliente
+tipo: modelo
+tema: control
+nivel: intermedio
+resumen: Contribución de cada cliente después del costo de las actividades que consume y del costo financiero del plazo de cobro.
+version: 1.0.0
+fecha: 2026-12-15
+estado: borrador
+licencia: CC-BY-NC-4.0
+archivos:
+  - WhiteNotes_008_rentabilidad-por-cliente.xlsx
+enlaces:
+  linkedin:
+  newsletter:
+  artefacto:
