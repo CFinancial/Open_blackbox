@@ -1,0 +1,15 @@
+titulo: Presupuesto base cero
+tipo: modelo
+tema: presupuesto
+nivel: intermedio
+resumen: Paquetes de decisión por área aprobados según un puntaje ponderado y comparados con el presupuesto incremental.
+version: 1.0.0
+fecha: 2026-12-15
+estado: borrador
+licencia: CC-BY-NC-4.0
+archivos:
+  - WhiteNotes_010_presupuesto-base-cero.xlsx
+enlaces:
+  linkedin:
+  newsletter:
+  artefacto:
