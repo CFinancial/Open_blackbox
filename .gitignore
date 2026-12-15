@@ -1,0 +1,18 @@
+# Archivos temporales de Excel y Office
+~$*
+~*.tmp
+*.tmp
+*.bak
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Sitio generado (lo construye GitHub Actions)
+_site/
