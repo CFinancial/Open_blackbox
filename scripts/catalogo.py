@@ -25,8 +25,10 @@ import yaml
 RAIZ = Path(__file__).resolve().parent.parent
 README = RAIZ / "README.md"
 PLANTILLA_SITIO = RAIZ / "sitio" / "plantilla.html"
+PLANTILLA_RECURSO = RAIZ / "sitio" / "recurso.html"
 FOTO_SITIO = RAIZ / "sitio" / "foto.jpg"   # foto de la portada; si no existe, la portada queda en negro
 URL_REPO = "https://github.com/CFinancial/Open_blackbox"
+URL_SITIO = "https://cfinancial.github.io/Open_blackbox"   # cada recurso publicado queda en URL_SITIO/<carpeta>/
 
 CARPETAS = {
     "plantilla-excel": "plantillas-excel",
@@ -75,6 +77,8 @@ def cargar_fichas() -> tuple[list[dict], list[str]]:
                 errores.append(f"{rel}: ficha.yml no se puede leer ({e})")
                 continue
             errores += validar(ficha, dir_recurso, tipo, rel)
+            if any(r["_slug"] == dir_recurso.name for r in recursos):
+                errores.append(f"{rel}: ya existe otro recurso con la carpeta '{dir_recurso.name}'; el link del sitio debe ser único")
             ficha["_ruta"] = rel
             ficha["_slug"] = dir_recurso.name
             recursos.append(ficha)
@@ -117,6 +121,47 @@ def publicados(recursos: list[dict]) -> list[dict]:
     return sorted(pub, key=lambda r: (list(TEMAS).index(r["tema"]), str(r["titulo"])))
 
 
+def link(r: dict) -> str:
+    return f"{URL_SITIO}/{r['_slug']}/"
+
+
+def tesis(r: dict) -> list[str]:
+    """Párrafos del README del recurso entre el título y la primera sección."""
+    texto = (RAIZ / r["_ruta"] / "README.md").read_text(encoding="utf-8")
+    cabeza = re.split(r"^## ", texto, maxsplit=1, flags=re.M)[0]
+    parrafos = [b.strip() for b in cabeza.split("\n\n")]
+    return [b.replace("\n", " ") for b in parrafos if b and not b.startswith("#")]
+
+
+def pagina_recurso(r: dict, plantilla: str) -> str:
+    e = html.escape
+    archivos = r["archivos"]
+    acciones = []
+    for i, a in enumerate(archivos):
+        etiqueta = "Descargar el modelo" if i == 0 else f"Descargar {a}"
+        acciones.append(f'<a class="{"principal" if i == 0 else ""}" href="../{e(r["_ruta"])}/{e(a)}" download>{e(etiqueta)}</a>')
+    nombres = {"linkedin": "Post en LinkedIn", "newsletter": "Newsletter", "artefacto": "Abrir en línea"}
+    for k, url in (r.get("enlaces") or {}).items():
+        if url:
+            acciones.append(f'<a href="{e(url)}" target="_blank" rel="noopener">{e(nombres.get(k, k))}</a>')
+    acciones.append(f'<a href="{e(URL_REPO)}/tree/main/{e(r["_ruta"])}" target="_blank" rel="noopener">Supuestos y procedimiento de uso</a>')
+    parrafos = "\n".join(f'<p>{e(t)}</p>' for t in tesis(r))
+    datos = f"{TEMAS[r['tema']]} · {TIPOS[r['tipo']]} · {NIVELES[r['nivel']]} · v{r['version']}"
+    reemplazos = {
+        "{{TITULO}}": e(str(r["titulo"])),
+        "{{RESUMEN}}": e(str(r["resumen"])),
+        "{{DATOS}}": e(datos),
+        "{{TESIS}}": parrafos,
+        "{{ACCIONES}}": "\n      ".join(acciones),
+        "{{URL}}": e(link(r)),
+        "{{URL_SITIO}}": e(URL_SITIO),
+        "{{URL_REPO}}": e(URL_REPO),
+    }
+    for k, v in reemplazos.items():
+        plantilla = plantilla.replace(k, v)
+    return plantilla
+
+
 def catalogo_md(recursos: list[dict]) -> str:
     pub = publicados(recursos)
     if not pub:
@@ -126,11 +171,11 @@ def catalogo_md(recursos: list[dict]) -> str:
         del_tema = [r for r in pub if r["tema"] == tema]
         if not del_tema:
             continue
-        partes.append(f"### {nombre}\n\n| Recurso | Tipo | Nivel | Versión |\n|---|---|---|---|")
+        partes.append(f"### {nombre}\n\n| Recurso | Tipo | Nivel | Versión | Link |\n|---|---|---|---|---|")
         for r in del_tema:
             partes[-1] += (
                 f"\n| [{r['titulo']}]({r['_ruta']}/) <br>{r['resumen']} "
-                f"| {TIPOS[r['tipo']]} | {NIVELES[r['nivel']]} | {r['version']} |"
+                f"| {TIPOS[r['tipo']]} | {NIVELES[r['nivel']]} | {r['version']} | [Abrir]({link(r)}) |"
             )
     return "\n\n".join(partes)
 
@@ -166,8 +211,13 @@ def construir_sitio(destino: Path, recursos: list[dict]) -> None:
             "licencia": r["licencia"],
             "archivos": [f"{r['_ruta']}/{a}" for a in r["archivos"]],
             "github": f"{URL_REPO}/tree/main/{r['_ruta']}",
+            "pagina": f"{r['_slug']}/",
             "enlaces": enlaces,
         })
+    plantilla_recurso = PLANTILLA_RECURSO.read_text(encoding="utf-8")
+    for r in publicados(recursos):
+        (destino / r["_slug"]).mkdir(parents=True, exist_ok=True)
+        (destino / r["_slug"] / "index.html").write_text(pagina_recurso(r, plantilla_recurso), encoding="utf-8")
     foto = ""
     if FOTO_SITIO.is_file():
         shutil.copy(FOTO_SITIO, destino / "foto.jpg")
@@ -178,6 +228,7 @@ def construir_sitio(destino: Path, recursos: list[dict]) -> None:
         .replace("{{DATOS}}", json.dumps(datos, ensure_ascii=False).replace("</", "<\\/"))
         .replace("{{TEMAS}}", json.dumps(TEMAS, ensure_ascii=False))
         .replace("{{URL_REPO}}", html.escape(URL_REPO))
+        .replace("{{URL_SITIO}}", html.escape(URL_SITIO))
         .replace("{{FOTO}}", foto)
     )
     (destino / "index.html").write_text(pagina, encoding="utf-8")
@@ -195,6 +246,8 @@ def main() -> int:
         print("Errores en las fichas:", *errores, sep="\n  ")
         return 1
     print(f"{len(recursos)} recursos, {len(publicados(recursos))} publicados.")
+    for r in publicados(recursos):
+        print(f"  {r['titulo']}: {link(r)}")
 
     nuevo = readme_actualizado()
     if args.check:

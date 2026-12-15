@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITULO}} · BlackMint Finance</title>
+<meta name="description" content="{{RESUMEN}}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Open_blackbox · BlackMint Finance">
+<meta property="og:title" content="{{TITULO}} · BlackMint Finance">
+<meta property="og:description" content="{{RESUMEN}}">
+<meta property="og:url" content="{{URL}}">
+<meta property="og:image" content="{{URL_SITIO}}/foto.jpg">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1274">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{{URL}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --negro: #000000;
+    --tinta: #0A0A0A;
+    --blanco: #F5F5F5;
+    --rojo: #C2362B;
+    --gris: #A8A8A8;
+    --gris-medio: #6E6E6E;
+    --linea: #262626;
+    --margen: clamp(20px, 5vw, 72px);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--tinta); }
+  body { color: var(--blanco); font-family: "Montserrat", system-ui, sans-serif; font-weight: 400; overflow-x: hidden; }
+  a { color: inherit; }
+  .may { text-transform: uppercase; letter-spacing: 0.16em; }
+  .logo { font-size: 17px; line-height: 1; white-space: nowrap; text-decoration: none; }
+  .logo b { font-weight: 600; } .logo span { font-weight: 300; }
+
+  .portada { position: relative; min-height: clamp(300px, 52vh, 520px); background: var(--negro); overflow: hidden; display: flex; flex-direction: column; }
+  .foto { position: absolute; inset: 0; background: var(--negro) url("../foto.jpg") 50% 35% / cover no-repeat; filter: grayscale(1) contrast(1.12) brightness(0.42); }
+  .sup { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 28px var(--margen); border-bottom: 1px solid rgba(245, 245, 245, 0.28); }
+  .sup .may { font-size: 11px; font-weight: 500; text-decoration: none; }
+  .sup .may:hover { box-shadow: inset 0 -1px 0 var(--blanco); }
+  .cabeza { position: relative; margin-top: auto; padding: 0 var(--margen) clamp(28px, 5vh, 52px); }
+  .datos { font-size: 11px; font-weight: 600; color: var(--gris); margin-bottom: 16px; }
+  h1 {
+    font-family: "Anton", sans-serif; font-weight: 400; text-transform: uppercase;
+    font-size: clamp(44px, 7.2vw, 112px); line-height: 0.92; max-width: 14ch;
+    filter: url(#desgaste);
+  }
+
+  .cuerpo { display: grid; grid-template-columns: 1fr minmax(240px, 30%); border-top: 1px solid var(--linea); }
+  .cuerpo > div { padding: clamp(32px, 5vw, 64px) var(--margen); }
+  .cuerpo > div + div { border-left: 1px solid var(--linea); }
+  .resumen { max-width: 680px; font-size: clamp(18px, 1.7vw, 22px); line-height: 1.55; font-weight: 500; }
+  .tesis { margin-top: 28px; max-width: 680px; }
+  .tesis p { font-size: clamp(15px, 1.25vw, 17px); line-height: 1.7; color: var(--gris); }
+  .tesis p + p { margin-top: 16px; }
+  .acciones { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+  .acciones a { text-decoration: none; font: 600 11px/1.4 "Montserrat", sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gris); }
+  .acciones a.principal { color: var(--blanco); background: var(--rojo); padding: 14px 20px 13px; }
+  .acciones a:not(.principal):hover { color: var(--blanco); }
+  .acciones a:focus-visible, .sup a:focus-visible { outline: 1px solid var(--blanco); outline-offset: 4px; }
+
+  footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; padding: clamp(36px, 5vw, 64px) var(--margen); border-top: 1px solid var(--linea); }
+  .autor { font-size: clamp(16px, 1.5vw, 20px); font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.2; }
+  footer .logo { display: block; margin-top: 10px; font-size: 14px; color: var(--gris); }
+  .licencia { max-width: 520px; font-size: 13px; line-height: 1.7; color: var(--gris); }
+
+  @media (max-width: 760px) {
+    .sup .may { font-size: 10px; }
+    .cuerpo { grid-template-columns: 1fr; }
+    .cuerpo > div + div { border-left: 0; border-top: 1px solid var(--linea); }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="desgaste" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.05 0.07" numOctaves="5" seed="7" result="ruido"/>
+    <feColorMatrix in="ruido" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 34 -24.4" result="marcas"/>
+    <feComposite in="marcas" in2="SourceAlpha" operator="in" result="marcasLetra"/>
+    <feFlood flood-color="#1E1E1E"/>
+    <feComposite in2="marcasLetra" operator="in" result="manchas"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="manchas"/></feMerge>
+  </filter>
+</svg>
+
+<header class="portada">
+  <div class="foto" role="img" aria-label="Billete en blanco y negro"></div>
+  <div class="sup">
+    <a class="logo" href="../"><b>Black</b><span>Mint</span></a>
+    <a class="may" href="../">Archivo de recursos financieros</a>
+  </div>
+  <div class="cabeza">
+    <div class="datos may">{{DATOS}}</div>
+    <h1>{{TITULO}}</h1>
+  </div>
+</header>
+
+<main class="cuerpo">
+  <div>
+    <p class="resumen">{{RESUMEN}}</p>
+    <div class="tesis">
+{{TESIS}}
+    </div>
+  </div>
+  <div>
+    <nav class="acciones" aria-label="Archivos y enlaces">
+      {{ACCIONES}}
+      <a href="../">Volver al archivo</a>
+    </nav>
+  </div>
+</main>
+
+<footer>
+  <div>
+    <div class="autor">Diego Muñoz Farías</div>
+    <a class="logo" href="../"><b>Black</b><span>Mint</span> Finance</a>
+  </div>
+  <p class="licencia">Recurso bajo licencia CC BY-NC 4.0, con permiso para usarlo en el trabajo de empresas y asesorías. No se permite venderlo. Los supuestos deben ajustarse a los datos de cada empresa antes de usar sus resultados. <a href="{{URL_REPO}}/blob/main/LICENSE.md">Licencia completa</a>.</p>
+</footer>
+
+</body>
+</html>

@@ -7,7 +7,30 @@ Este repositorio reúne las plantillas, los modelos y las herramientas de BlackM
 ## Catálogo
 
 <!-- catalogo:inicio -->
-Aún no hay recursos publicados.
+### Tesorería
+
+| Recurso | Tipo | Nivel | Versión | Link |
+|---|---|---|---|---|
+| [Caja a 13 semanas](modelos/caja-13-semanas/) <br>Proyección semanal de caja con el atraso histórico de cada cliente y escenarios de 7 y 14 días adicionales de atraso. | Modelo | Intermedio | 1.0.0 | [Abrir](https://cfinancial.github.io/Open_blackbox/caja-13-semanas/) |
+
+### Presupuesto
+
+| Recurso | Tipo | Nivel | Versión | Link |
+|---|---|---|---|---|
+| [Presupuesto base cero](modelos/presupuesto-base-cero/) <br>Paquetes de decisión por área aprobados según un puntaje ponderado y comparados con el presupuesto incremental. | Modelo | Intermedio | 1.0.0 | [Abrir](https://cfinancial.github.io/Open_blackbox/presupuesto-base-cero/) |
+
+### Financiamiento
+
+| Recurso | Tipo | Nivel | Versión | Link |
+|---|---|---|---|---|
+| [Línea de capital de trabajo](modelos/linea-capital-trabajo/) <br>Monto de la línea de crédito que cubre la necesidad de caja de 13 semanas con el nivel de confianza elegido, a partir del error histórico de la proyección y de 1.000 escenarios. | Modelo | Avanzado | 1.0.0 | [Abrir](https://cfinancial.github.io/Open_blackbox/linea-capital-trabajo/) |
+| [Prepago y refinanciamiento](modelos/prepago-refinanciamiento/) <br>Valor presente neto de refinanciar un crédito, con la tasa de equilibrio y el plazo mínimo que lo hacen rentable. | Modelo | Intermedio | 1.0.0 | [Abrir](https://cfinancial.github.io/Open_blackbox/prepago-refinanciamiento/) |
+
+### Control
+
+| Recurso | Tipo | Nivel | Versión | Link |
+|---|---|---|---|---|
+| [Rentabilidad por cliente](modelos/rentabilidad-por-cliente/) <br>Contribución de cada cliente después del costo de las actividades que consume y del costo financiero del plazo de cobro. | Modelo | Intermedio | 1.0.0 | [Abrir](https://cfinancial.github.io/Open_blackbox/rentabilidad-por-cliente/) |
 <!-- catalogo:fin -->
 
 ## Organización

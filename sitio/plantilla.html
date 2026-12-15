@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Open_blackbox · BlackMint Finance</title>
 <meta name="description" content="Plantillas Excel, modelos y herramientas financieras de BlackMint Finance, con sus supuestos a la vista.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Open_blackbox · BlackMint Finance">
+<meta property="og:description" content="Plantillas Excel, modelos y herramientas financieras de BlackMint Finance, con sus supuestos a la vista.">
+<meta property="og:url" content="{{URL_SITIO}}/">
+<meta property="og:image" content="{{URL_SITIO}}/foto.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -26,8 +32,8 @@
   a { color: inherit; }
   .may { text-transform: uppercase; letter-spacing: 0.16em; }
 
-  /* Portada: la foto arma el espacio y el título se monta sobre su base, cortado por el borde */
-  .portada { position: relative; min-height: min(92vh, 980px); background: var(--negro); overflow: hidden; display: flex; flex-direction: column; }
+  /* Portada: la foto arma el espacio y el título se apoya en su base */
+  .portada { position: relative; min-height: min(74vh, 760px); background: var(--negro); overflow: hidden; display: flex; flex-direction: column; }
   .foto { position: absolute; inset: 0; background: var(--negro) 50% 35% / cover no-repeat; filter: grayscale(1) contrast(1.12) brightness(0.58); }
   .sup { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 28px var(--margen); border-bottom: 1px solid rgba(245, 245, 245, 0.28); }
   .logo { font-size: 17px; line-height: 1; white-space: nowrap; }
@@ -54,8 +60,8 @@
     white-space: nowrap;
     text-transform: uppercase;
     margin-left: calc(var(--margen) - 0.04em);
-    margin-bottom: -0.035em;
-    font-size: 19vw;
+    padding-bottom: clamp(28px, 5vh, 56px);
+    font-size: 12vw;
     filter: url(#desgaste);
   }
   .titulo .guion { display: inline-block; width: 0.3em; height: 0.075em; margin: 0 0.035em; background: var(--rojo); vertical-align: baseline; }
@@ -92,6 +98,8 @@
   .fila .num { font-family: "Anton", sans-serif; font-size: clamp(30px, 3vw, 42px); line-height: 1; color: var(--gris-medio); }
   .fila .datos { font-size: 11px; font-weight: 500; color: var(--gris); margin-bottom: 12px; }
   .fila h2 { font-family: "Anton", sans-serif; font-weight: 400; font-size: clamp(30px, 3.4vw, 48px); line-height: 1; text-transform: uppercase; }
+  .fila h2 a { text-decoration: none; }
+  .fila h2 a:hover { box-shadow: inset 0 -2px 0 var(--rojo); }
   .fila p { margin-top: 14px; max-width: 640px; font-size: 15px; line-height: 1.6; color: var(--gris); }
   .acciones { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding-top: 4px; }
   .acciones a { text-decoration: none; font: 600 11px/1.4 "Montserrat", sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gris); }
@@ -190,7 +198,7 @@
   document.getElementById("sello-n").textContent = n === 0 ? "En preparación" : n === 1 ? "1 recurso" : `${n} recursos`;
   document.getElementById("conteo").textContent = n === 0 ? "Índice" : `Índice · ${String(n).padStart(2, "0")}`;
 
-  // El título se ajusta para que el borde derecho corte la última letra
+  // El título ocupa dos tercios del ancho en escritorio y todo el ancho, sin cortarse, en el celular
   function ajustar() {
     const t = document.getElementById("titulo");
     const texto = document.getElementById("titulo-texto");
@@ -202,7 +210,8 @@
       ? Math.max(...lineas.map(l => { l.style.display = "inline-block"; const w = l.getBoundingClientRect().width; l.style.display = ""; return w; }))
       : texto.getBoundingClientRect().width;
     const margen = t.getBoundingClientRect().left;
-    t.style.fontSize = (100 * (vw - margen) * 1.03 / ancho) + "px";
+    const objetivo = (vw - 2 * margen) * (dosLineas ? 1 : 0.66);
+    t.style.fontSize = (100 * objetivo / ancho) + "px";
   }
   Promise.all(["100px Anton", "800 20px Montserrat"].map(f => document.fonts.load(f))).then(ajustar);
   window.addEventListener("resize", ajustar);
@@ -240,12 +249,13 @@
         textContent: r.archivos.length > 1 ? a.split("/").pop() : "Descargar"
       })));
       Object.entries(r.enlaces).forEach(([k, url]) => acciones.append(el("a", { href: url, textContent: ETIQUETAS[k] || k, target: "_blank", rel: "noopener" })));
+      acciones.append(el("a", { href: r.pagina, textContent: "Página del recurso" }));
       acciones.append(el("a", { href: r.github, textContent: "Ver supuestos", target: "_blank", rel: "noopener" }));
       lista.append(el("article", { className: "fila" }, [
         el("div", { className: "num", textContent: String(i + 1).padStart(2, "0") }),
         el("div", {}, [
           el("div", { className: "datos may", textContent: `${r.temaNombre} · ${r.tipo} · ${r.nivel} · v${r.version}` }),
-          el("h2", { textContent: r.titulo }),
+          el("h2", {}, [el("a", { href: r.pagina, textContent: r.titulo })]),
           el("p", { textContent: r.resumen })
         ]),
         acciones

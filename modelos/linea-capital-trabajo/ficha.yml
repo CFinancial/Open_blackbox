@@ -5,7 +5,7 @@ nivel: avanzado
 resumen: Monto de la línea de crédito que cubre la necesidad de caja de 13 semanas con el nivel de confianza elegido, a partir del error histórico de la proyección y de 1.000 escenarios.
 version: 1.0.0
 fecha: 2026-12-15
-estado: borrador
+estado: publicado
 licencia: CC-BY-NC-4.0
 archivos:
   - WhiteNotes_007_linea-capital-trabajo.xlsx
