@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Open_blackbox · BlackMint Finance</title>
-<meta name="description" content="Plantillas Excel, modelos y herramientas financieras de BlackMint Finance, con sus supuestos a la vista.">
+<meta name="description" content="Plantillas Excel, modelos, prompts y herramientas financieras de BlackMint Finance, con sus supuestos a la vista.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Open_blackbox · BlackMint Finance">
-<meta property="og:description" content="Plantillas Excel, modelos y herramientas financieras de BlackMint Finance, con sus supuestos a la vista.">
+<meta property="og:description" content="Plantillas Excel, modelos, prompts y herramientas financieras de BlackMint Finance, con sus supuestos a la vista.">
 <meta property="og:url" content="{{URL_SITIO}}/">
 <meta property="og:image" content="{{URL_SITIO}}/foto.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -172,7 +172,7 @@
   <section id="lista" aria-live="polite"></section>
   <section class="vacio" id="vacio" hidden>
     <div class="grande">Los primeros recursos<br>están en preparación</div>
-    <div class="may">Plantillas Excel · Modelos · Herramientas web · Estándares</div>
+    <div class="may">Plantillas Excel · Modelos · Prompts · Herramientas web · Estándares</div>
   </section>
 </main>
 
@@ -219,7 +219,7 @@
   // Rótulo de los archivos adicionales de un recurso, según su tipo
   function etiquetaArchivo(a) {
     const ext = a.split(".").pop().toLowerCase();
-    return { py: "Descargar script", xlsx: "Descargar Excel", xlsm: "Descargar Excel", pdf: "Descargar PDF", csv: "Descargar datos" }[ext] || "Descargar archivo";
+    return { py: "Descargar script", xlsx: "Descargar Excel", xlsm: "Descargar Excel", pdf: "Descargar PDF", csv: "Descargar datos", txt: "Descargar prompt" }[ext] || "Descargar archivo";
   }
 
   function el(tag, props = {}, hijos = []) {

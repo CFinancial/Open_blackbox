@@ -35,12 +35,14 @@ CARPETAS = {
     "modelo": "modelos",
     "herramienta-web": "herramientas-web",
     "estandar": "estandares",
+    "prompt": "prompts",
 }
 TIPOS = {
     "plantilla-excel": "Plantilla Excel",
     "modelo": "Modelo",
     "herramienta-web": "Herramienta web",
     "estandar": "Estándar",
+    "prompt": "Prompt",
 }
 TEMAS = {
     "tesoreria": "Tesorería",
@@ -60,7 +62,8 @@ OBLIGATORIOS = ["titulo", "tipo", "tema", "nivel", "resumen", "version", "fecha"
 SLUG = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 VERSION = re.compile(r"^\d+\.\d+\.\d+$")
 INICIO, FIN = "<!-- catalogo:inicio -->", "<!-- catalogo:fin -->"
-ETIQUETAS_ARCHIVO = {".py": "Descargar el script", ".xlsx": "Descargar el Excel", ".xlsm": "Descargar el Excel", ".pdf": "Descargar el PDF", ".csv": "Descargar los datos"}
+ETIQUETAS_ARCHIVO = {".py": "Descargar el script", ".xlsx": "Descargar el Excel", ".xlsm": "Descargar el Excel", ".pdf": "Descargar el PDF", ".csv": "Descargar los datos", ".txt": "Descargar el prompt"}
+PRINCIPAL = {"modelo": "Descargar el modelo", "plantilla-excel": "Descargar la plantilla", "prompt": "Descargar el prompt", "herramienta-web": "Descargar la herramienta", "estandar": "Descargar el documento"}
 
 
 def cargar_fichas() -> tuple[list[dict], list[str]]:
@@ -139,7 +142,7 @@ def pagina_recurso(r: dict, plantilla: str) -> str:
     archivos = r["archivos"]
     acciones = []
     for i, a in enumerate(archivos):
-        etiqueta = "Descargar el modelo" if i == 0 else ETIQUETAS_ARCHIVO.get(Path(a).suffix.lower(), "Descargar archivo")
+        etiqueta = PRINCIPAL.get(r["tipo"], "Descargar") if i == 0 else ETIQUETAS_ARCHIVO.get(Path(a).suffix.lower(), "Descargar archivo")
         acciones.append(f'<a class="{"principal" if i == 0 else ""}" href="../{e(r["_ruta"])}/{e(a)}" download>{e(etiqueta)}</a>')
     nombres = {"linkedin": "Post en LinkedIn", "newsletter": "Newsletter", "artefacto": "Abrir en línea"}
     for k, url in (r.get("enlaces") or {}).items():
