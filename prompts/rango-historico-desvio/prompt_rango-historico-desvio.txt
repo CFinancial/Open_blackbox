@@ -1,0 +1,48 @@
+Actúa como analista senior de control de gestión, con dominio de Python y pandas. Necesito un script que decida qué partidas presupuestarias se revisan en el cierre mensual, comparando el desvío de cada partida con su propio comportamiento histórico en lugar de un umbral único para todas.
+
+CONTEXTO
+Hoy se revisa todo desvío que supere un umbral fijo de [5%]. Con [310] partidas, ese criterio marca demasiadas, porque algunas varían mucho todos los meses y otras casi nunca. El script debe marcar solo las partidas cuyo desvío del mes se sale de su rango habitual, y mostrar cuánto trabajo de revisión ahorra frente al umbral fijo.
+
+DATOS DE ENTRADA
+Lee el archivo [desvios.csv], con una fila por partida y mes, y estas columnas:
+- [partida]: nombre o código de la partida.
+- [mes]: mes del registro, en formato AAAA-MM.
+- [presupuesto_usd]: monto presupuestado del mes.
+- [ejecutado_usd]: monto ejecutado del mes.
+El mes que se evalúa es el más reciente del archivo. La historia de cada partida cubre los [24] meses anteriores.
+
+LIMPIEZA
+1. Elimina las filas duplicadas.
+2. Excluye las filas con presupuesto en cero o con ejecutado vacío.
+3. Excluye las partidas con menos de [24] meses de historia antes del mes evaluado.
+4. Cuenta cada exclusión por motivo, informa el total y entrega la lista de partidas excluidas. Ninguna fila se descarta sin quedar registrada.
+
+CÁLCULO
+1. Desvío de cada partida y mes = ejecutado / presupuesto - 1.
+2. Para cada partida, calcula la media y la desviación estándar muestral del desvío en los [24] meses anteriores al mes evaluado. El mes evaluado no entra en su propio rango.
+3. Rango histórico de cada partida = media ± [2] desviaciones estándar.
+4. Si la desviación estándar de una partida es cero, márcala aparte como "sin variación" para revisión manual.
+
+REGLA DE REVISIÓN
+Marca como "fuera de rango" la partida cuyo desvío del mes evaluado queda fuera de su rango histórico. Marca también las que superan el umbral fijo de [5%], para comparar ambos criterios.
+
+SALIDAS
+1. Tabla de partidas fuera de rango, ordenada por la diferencia en USD entre ejecutado y presupuesto, con: partida, presupuesto, ejecutado, desvío, media, desviación estándar, límites del rango y distancia a la media expresada en desviaciones.
+2. Resumen comparativo: partidas sobre el umbral fijo, partidas fuera de rango, partidas marcadas por ambos criterios y por uno solo.
+3. Horas de revisión con cada criterio, con [20] minutos por partida.
+4. Una función graficar(partida) que dibuje el desvío mensual de la partida como línea punteada, la banda de su rango histórico, el umbral fijo como línea discontinua y el mes evaluado como punto destacado.
+5. Un archivo Excel con tres hojas: resultados, resumen y exclusiones.
+
+VALIDACIÓN
+1. Comprueba que las partidas analizadas más las excluidas sumen el total del archivo.
+2. Elige [5] partidas y deja en una hoja de Excel las fórmulas PROMEDIO y DESVEST.M de sus [24] meses anteriores, con la marca calculada con SI. La diferencia con el script debe ser 0,0 puntos porcentuales en la media, en la desviación y en la marca.
+3. Informa cualquier diferencia en lugar de ajustarla.
+
+FORMA DEL CÓDIGO
+- Una sección CONFIGURACIÓN al inicio con el archivo, los nombres de las columnas, los meses de historia, el número de desviaciones, el umbral fijo y los minutos por partida. Nada de esto queda escrito dentro de las funciones.
+- Funciones separadas para cargar, limpiar, calcular, marcar, resumir, graficar y exportar.
+- Comentarios breves en español que expliquen la decisión de cada paso.
+- Solo pandas, numpy, matplotlib y openpyxl.
+- Al ejecutarlo, que imprima el conteo de exclusiones, las partidas fuera de rango y el resumen comparativo.
+
+Antes de escribir el código, confirma en tres líneas cómo vas a tratar las partidas sin variación y las que tienen historia incompleta.

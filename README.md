@@ -2,7 +2,7 @@
 
 Un modelo financiero llega al comité como una caja negra. El resultado ocupa la primera hoja, mientras los supuestos quedan en una pestaña oculta, porque el archivo se armó para la presentación. Me parece una manera muy eficiente de aprobar cifras sin revisarlas.
 
-Este repositorio reúne las plantillas, los modelos y las herramientas de BlackMint Finance con los supuestos a la vista. Cada cifra puede seguirse hasta el dato que la origina antes de llevarla a una decisión (la reunión dura más, eso sí).
+Este repositorio reúne las plantillas, los modelos, los prompts y las herramientas de BlackMint Finance con los supuestos a la vista. Cada cifra puede seguirse hasta el dato que la origina antes de llevarla a una decisión (la reunión dura más, eso sí).
 
 ## Catálogo
 
@@ -30,6 +30,7 @@ Este repositorio reúne las plantillas, los modelos y las herramientas de BlackM
 
 | Recurso | Tipo | Nivel | Versión | Link |
 |---|---|---|---|---|
+| [Rango histórico del desvío](prompts/rango-historico-desvio/) <br>Prompt para generar un script en Python que marca las partidas cuyo desvío del mes sale de su rango histórico y lo compara con un umbral fijo. | Prompt | Intermedio | 1.0.0 | [Abrir](https://cfinancial.github.io/Open_blackbox/rango-historico-desvio/) |
 | [Rentabilidad por cliente](modelos/rentabilidad-por-cliente/) <br>Contribución de cada cliente después del costo de las actividades que consume y del costo financiero del plazo de cobro. | Modelo | Intermedio | 1.0.0 | [Abrir](https://cfinancial.github.io/Open_blackbox/rentabilidad-por-cliente/) |
 <!-- catalogo:fin -->
 
@@ -41,6 +42,7 @@ Este repositorio reúne las plantillas, los modelos y las herramientas de BlackM
 | [`modelos/`](modelos/) | Modelos completos, con supuestos, pruebas y análisis de sensibilidad. Acompañan las ediciones de WhiteNotes |
 | [`herramientas-web/`](herramientas-web/) | Calculadoras y herramientas que funcionan en el navegador |
 | [`estandares/`](estandares/) | Documentos de método, como IAFC:2026 |
+| [`prompts/`](prompts/) | Prompts para pedir a un asistente de IA el código de un análisis, con los valores editables entre corchetes |
 
 Cada recurso tiene su propia carpeta con el archivo, una ficha (`ficha.yml`) y un README que explica qué problema resuelve, qué supuestos usa y dónde están sus límites. El catálogo de esta página se genera a partir de las fichas.
 
