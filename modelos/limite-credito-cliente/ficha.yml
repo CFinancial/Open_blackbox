@@ -1,0 +1,16 @@
+titulo: Límite de crédito por cliente
+tipo: modelo
+tema: tesoreria
+nivel: intermedio
+resumen: Monto que se le puede vender a plazo a cada cliente, según su historial de pago y la caja que la empresa asigna a ventas a crédito.
+version: 1.0.0
+fecha: 2026-12-21
+estado: publicado
+licencia: CC-BY-NC-4.0
+archivos:
+  - WhiteNotes_012_limite-de-credito.xlsx
+  - limite_credito.sql
+enlaces:
+  linkedin:
+  newsletter:
+  artefacto:
