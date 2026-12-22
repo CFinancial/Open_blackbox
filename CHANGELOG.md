@@ -2,6 +2,10 @@
 
 Cada versión de un recurso se registra también en su ficha. Este archivo resume los cambios del repositorio.
 
+## 2026-12-21
+
+Dos modelos nuevos de WhiteNotes: límite de crédito por cliente (N.º 012), con su consulta para SQL Server, y caja mínima (N.º 013), con su consulta de Power Query. Los dos libros incluyen una hoja de inicio, sensibilidad con fórmulas y siete pruebas.
+
 ## 2026-12-16
 
 Nueva carpeta `prompts/` y primer prompt publicado: rango histórico del desvío, que acompaña el video del jueves 17 de diciembre de 2026. El botón principal de cada recurso se rotula según su tipo.

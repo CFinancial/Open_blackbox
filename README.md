@@ -12,6 +12,8 @@ Este repositorio reúne las plantillas, los modelos, los prompts y las herramien
 | Recurso | Tipo | Nivel | Versión | Link |
 |---|---|---|---|---|
 | [Caja a 13 semanas](modelos/caja-13-semanas/) <br>Proyección semanal de caja con el atraso histórico de cada cliente y escenarios de 7 y 14 días adicionales de atraso. | Modelo | Intermedio | 1.0.0 | [Abrir](https://cfinancial.github.io/Open_blackbox/caja-13-semanas/) |
+| [Caja mínima](modelos/caja-minima/) <br>Dinero que se mantiene disponible según la variación diaria del flujo y los días que tarda la empresa en conseguir fondos. | Modelo | Intermedio | 1.0.0 | [Abrir](https://cfinancial.github.io/Open_blackbox/caja-minima/) |
+| [Límite de crédito por cliente](modelos/limite-credito-cliente/) <br>Monto que se le puede vender a plazo a cada cliente, según su historial de pago y la caja que la empresa asigna a ventas a crédito. | Modelo | Intermedio | 1.0.0 | [Abrir](https://cfinancial.github.io/Open_blackbox/limite-credito-cliente/) |
 
 ### Presupuesto
 
