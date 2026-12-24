@@ -1,0 +1,62 @@
+// Medidas de Power Pivot sobre la tabla Ventas (Mes, Producto, Familia, Canal, Unidades, Ventas, Costo).
+// Requiere una tabla Calendario marcada como tabla de fechas y relacionada con Ventas[Mes].
+// El nivel de detalle es Producto. Para medir por producto y canal, VALUES ( Ventas[Producto] )
+// se reemplaza por SUMMARIZE ( Ventas, Ventas[Producto], Ventas[Canal] ).
+
+Unidades := SUM ( Ventas[Unidades] )
+Venta := SUM ( Ventas[Ventas] )
+Costo de venta := SUM ( Ventas[Costo] )
+Margen := [Venta] - [Costo de venta]
+
+Unidades AA := CALCULATE ( [Unidades], SAMEPERIODLASTYEAR ( Calendario[Fecha] ) )
+Venta AA := CALCULATE ( [Venta], SAMEPERIODLASTYEAR ( Calendario[Fecha] ) )
+Costo AA := CALCULATE ( [Costo de venta], SAMEPERIODLASTYEAR ( Calendario[Fecha] ) )
+Margen AA := [Venta AA] - [Costo AA]
+
+// Productos que se vendieron en los dos períodos
+Unidades comunes := SUMX ( ALL ( Ventas[Producto] ), IF ( [Unidades AA] > 0 && [Unidades] > 0, [Unidades] ) )
+Unidades comunes AA := SUMX ( ALL ( Ventas[Producto] ), IF ( [Unidades AA] > 0 && [Unidades] > 0, [Unidades AA] ) )
+Margen comun AA := SUMX ( ALL ( Ventas[Producto] ), IF ( [Unidades AA] > 0 && [Unidades] > 0, [Margen AA] ) )
+
+Efecto volumen :=
+VAR Crecimiento = DIVIDE ( [Unidades comunes], [Unidades comunes AA] ) - 1
+RETURN
+    SUMX ( VALUES ( Ventas[Producto] ), IF ( [Unidades AA] > 0 && [Unidades] > 0, [Margen AA] * Crecimiento ) )
+
+Efecto mezcla :=
+VAR Factor = DIVIDE ( [Unidades comunes], [Unidades comunes AA] )
+VAR MargenMedio = DIVIDE ( [Margen comun AA], [Unidades comunes AA] )
+RETURN
+    SUMX (
+        VALUES ( Ventas[Producto] ),
+        IF (
+            [Unidades AA] > 0 && [Unidades] > 0,
+            ( [Unidades] - [Unidades AA] * Factor )
+                * ( DIVIDE ( [Margen AA], [Unidades AA] ) - MargenMedio )
+        )
+    )
+
+Efecto precio :=
+SUMX (
+    VALUES ( Ventas[Producto] ),
+    IF (
+        [Unidades AA] > 0 && [Unidades] > 0,
+        [Venta] - [Unidades] * DIVIDE ( [Venta AA], [Unidades AA] )
+    )
+)
+
+Efecto costo :=
+SUMX (
+    VALUES ( Ventas[Producto] ),
+    IF (
+        [Unidades AA] > 0 && [Unidades] > 0,
+        [Unidades] * DIVIDE ( [Costo AA], [Unidades AA] ) - [Costo de venta]
+    )
+)
+
+Productos nuevos := SUMX ( VALUES ( Ventas[Producto] ), IF ( [Unidades AA] = 0, [Margen] ) )
+
+// Los descontinuados no tienen filas en el período actual, por eso se recorre el catálogo completo
+Productos descontinuados := SUMX ( ALLSELECTED ( Ventas[Producto] ), IF ( [Unidades] = 0, - [Margen AA] ) )
+
+Comprobación := [Margen] - [Margen AA] - [Efecto volumen] - [Efecto mezcla] - [Efecto precio] - [Efecto costo] - [Productos nuevos] - [Productos descontinuados]

@@ -1,0 +1,16 @@
+titulo: Pronóstico de ventas
+tipo: modelo
+tema: planificacion
+nivel: intermedio
+resumen: Venta esperada de cada uno de los próximos 12 meses, con un valor bajo y uno alto medidos con el error de los pronósticos anteriores.
+version: 1.0.0
+fecha: 2026-12-24
+estado: publicado
+licencia: CC-BY-NC-4.0
+archivos:
+  - WhiteNotes_014_pronostico-de-ventas.xlsx
+  - pronostico.py
+enlaces:
+  linkedin:
+  newsletter:
+  artefacto:

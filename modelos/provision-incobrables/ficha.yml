@@ -1,0 +1,16 @@
+titulo: Provisión de cuentas incobrables
+tipo: modelo
+tema: control
+nivel: intermedio
+resumen: Monto de la provisión según la pérdida que tuvo cada tramo de atraso en la historia de la propia empresa.
+version: 1.0.0
+fecha: 2026-12-24
+estado: publicado
+licencia: CC-BY-NC-4.0
+archivos:
+  - WhiteNotes_025_provision-incobrables.xlsx
+  - perdida_por_tramo.sql
+enlaces:
+  linkedin:
+  newsletter:
+  artefacto:

@@ -1,0 +1,16 @@
+titulo: Tablero de indicadores
+tipo: modelo
+tema: control
+nivel: intermedio
+resumen: Indicadores que se llevan al comité del mes, según su meta y su propio historial, ordenados por su efecto en dinero.
+version: 1.0.0
+fecha: 2026-12-24
+estado: publicado
+licencia: CC-BY-NC-4.0
+archivos:
+  - WhiteNotes_020_tablero-de-indicadores.xlsx
+  - medidas_tablero.dax
+enlaces:
+  linkedin:
+  newsletter:
+  artefacto:

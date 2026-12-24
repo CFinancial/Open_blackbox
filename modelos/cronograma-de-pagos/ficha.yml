@@ -1,0 +1,16 @@
+titulo: Cronograma de pagos
+tipo: modelo
+tema: financiamiento
+nivel: intermedio
+resumen: Cuotas de todos los créditos en un solo calendario, con su cobertura mes a mes y el crédito que más rinde prepagar.
+version: 1.0.0
+fecha: 2026-12-24
+estado: publicado
+licencia: CC-BY-NC-4.0
+archivos:
+  - WhiteNotes_027_cronograma-de-pagos.xlsx
+  - medidas.dax
+enlaces:
+  linkedin:
+  newsletter:
+  artefacto:

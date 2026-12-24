@@ -1,0 +1,56 @@
+// Medidas del tablero de indicadores para Power BI o Power Pivot.
+// Tablas: Saldos (una fila por mes, con las columnas de saldos_mensuales.csv y Mes el día 1),
+//         Calendario marcada como tabla de fechas y relacionada con Saldos[Mes],
+//         Reglas (Ancho, Racha), con una sola fila,
+//         Metas (Indicador, Meta, Sentido: 1 si es mejor más alto, -1 si es mejor más bajo).
+// El ejemplo es Días de cobro. Los otros nueve indicadores repiten el patrón y cambian solo la primera medida.
+
+Ventas 3m :=
+CALCULATE ( SUM ( Saldos[Ventas] ), DATESINPERIOD ( Calendario[Fecha], MAX ( Calendario[Fecha] ), -3, MONTH ) )
+
+Dias de cobro :=
+VAR UltimoMes = MAX ( Saldos[Mes] )
+VAR Saldo = CALCULATE ( SUM ( Saldos[CuentasPorCobrar] ), Saldos[Mes] = UltimoMes )
+RETURN
+    DIVIDE ( Saldo, [Ventas 3m] ) * 90
+
+Meta cobro := CALCULATE ( MAX ( Metas[Meta] ), Metas[Indicador] = "Días de cobro" )
+Sentido cobro := CALCULATE ( MAX ( Metas[Sentido] ), Metas[Indicador] = "Días de cobro" )
+
+// Doce meses anteriores, sin el mes de corte
+Media cobro :=
+VAR Corte = MAX ( Saldos[Mes] )
+VAR Historia = FILTER ( ALL ( Calendario[InicioMes] ), Calendario[InicioMes] < Corte && Calendario[InicioMes] >= EDATE ( Corte, -12 ) )
+RETURN
+    AVERAGEX ( Historia, [Dias de cobro] )
+
+Limite cobro :=
+VAR Corte = MAX ( Saldos[Mes] )
+VAR Historia = FILTER ( ALL ( Calendario[InicioMes] ), Calendario[InicioMes] < Corte && Calendario[InicioMes] >= EDATE ( Corte, -12 ) )
+RETURN
+    [Media cobro] - [Sentido cobro] * MAX ( Reglas[Ancho] ) * STDEVX.S ( Historia, [Dias de cobro] )
+
+// Meses seguidos de deterioro hasta el corte
+Racha cobro :=
+VAR Corte = MAX ( Saldos[Mes] )
+VAR Meses =
+    ADDCOLUMNS (
+        FILTER ( ALL ( Calendario[InicioMes] ), Calendario[InicioMes] <= Corte && Calendario[InicioMes] > EDATE ( Corte, -23 ) ),
+        "@Cambio",
+            VAR m = Calendario[InicioMes]
+            RETURN
+                [Sentido cobro]
+                    * ( [Dias de cobro] - CALCULATE ( [Dias de cobro], Calendario[InicioMes] = EDATE ( m, -1 ) ) )
+    )
+VAR UltimaMejora = MAXX ( FILTER ( Meses, [@Cambio] >= 0 ), Calendario[InicioMes] )
+RETURN
+    COUNTROWS ( FILTER ( Meses, Calendario[InicioMes] > UltimaMejora ) ) + 0
+
+Estado cobro :=
+VAR Incumple = ( [Dias de cobro] - [Meta cobro] ) * [Sentido cobro] < 0
+VAR SeMovio = ( [Dias de cobro] - [Limite cobro] ) * [Sentido cobro] < 0 || [Racha cobro] >= MAX ( Reglas[Racha] )
+RETURN
+    SWITCH ( TRUE (), Incumple && SeMovio, "Revisar", Incumple || SeMovio, "Vigilar", "En rango" )
+
+Caja detenida :=
+IF ( [Meta cobro] < [Dias de cobro], ( [Dias de cobro] - [Meta cobro] ) * DIVIDE ( [Ventas 3m], 90 ), 0 )

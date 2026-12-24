@@ -1,0 +1,16 @@
+titulo: Estado de resultados contra presupuesto
+tipo: modelo
+tema: presupuesto
+nivel: intermedio
+resumen: Cuentas que explican la diferencia entre la utilidad y el presupuesto, con dos umbrales de revisión.
+version: 1.0.0
+fecha: 2026-12-24
+estado: publicado
+licencia: CC-BY-NC-4.0
+archivos:
+  - WhiteNotes_032_estado-de-resultados-contra-presupuesto.xlsx
+  - medidas.dax
+enlaces:
+  linkedin:
+  newsletter:
+  artefacto:

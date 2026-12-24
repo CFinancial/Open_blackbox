@@ -2,6 +2,10 @@
 
 Cada versión de un recurso se registra también en su ficha. Este archivo resume los cambios del repositorio.
 
+## 2026-12-24
+
+Veintitrés modelos nuevos de WhiteNotes (N.º 014 a 035 y N.º 037), con sus consultas de SQL Server y Power Query, sus medidas DAX y sus scripts de Python cuando el modelo los usa. Cubren pronóstico, tres estados, presupuesto maestro, precios, costos, inventario, caja, crédito, valoración y consolidación. Los libros incluyen una hoja de inicio, sensibilidad con fórmulas y pruebas de control.
+
 ## 2026-12-21
 
 Dos modelos nuevos de WhiteNotes: límite de crédito por cliente (N.º 012), con su consulta para SQL Server, y caja mínima (N.º 013), con su consulta de Power Query. Los dos libros incluyen una hoja de inicio, sensibilidad con fórmulas y siete pruebas.

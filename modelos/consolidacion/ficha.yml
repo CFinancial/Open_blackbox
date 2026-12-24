@@ -1,0 +1,16 @@
+titulo: Consolidación de estados financieros
+tipo: modelo
+tema: control
+nivel: avanzado
+resumen: Estados financieros de un grupo de empresas, sin las ventas, las deudas ni las utilidades entre sus propias sociedades.
+version: 1.0.0
+fecha: 2026-12-24
+estado: publicado
+licencia: CC-BY-NC-4.0
+archivos:
+  - WhiteNotes_037_consolidacion.xlsx
+  - saldos.m
+enlaces:
+  linkedin:
+  newsletter:
+  artefacto:

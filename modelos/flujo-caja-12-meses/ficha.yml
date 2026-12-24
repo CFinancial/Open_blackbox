@@ -1,0 +1,16 @@
+titulo: Flujo de caja a 12 meses
+tipo: modelo
+tema: tesoreria
+nivel: intermedio
+resumen: Línea de crédito que se pide y fecha límite para pedirla, con la caja de doce meses proyectada en tres escenarios.
+version: 1.0.0
+fecha: 2026-12-24
+estado: publicado
+licencia: CC-BY-NC-4.0
+archivos:
+  - WhiteNotes_023_flujo-de-caja-12-meses.xlsx
+  - consulta_caja.pq
+enlaces:
+  linkedin:
+  newsletter:
+  artefacto:

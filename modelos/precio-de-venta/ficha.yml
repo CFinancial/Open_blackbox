@@ -1,0 +1,16 @@
+titulo: Precio de venta por producto
+tipo: modelo
+tema: precios
+nivel: intermedio
+resumen: Precio de lista que deja el margen buscado después de descuentos y comisiones, y precio bajo el cual cada venta resta.
+version: 1.0.0
+fecha: 2026-12-24
+estado: publicado
+licencia: CC-BY-NC-4.0
+archivos:
+  - WhiteNotes_019_precio-de-venta.xlsx
+  - resumen_ventas.py
+enlaces:
+  linkedin:
+  newsletter:
+  artefacto:
