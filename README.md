@@ -15,6 +15,7 @@ Este repositorio reúne las plantillas, los modelos, los prompts y las herramien
 | [Caja mínima](modelos/caja-minima/) <br>Dinero que se mantiene disponible según la variación diaria del flujo y los días que tarda la empresa en conseguir fondos. | Modelo | Intermedio | 1.0.0 | [Abrir](https://cfinancial.github.io/Open_blackbox/caja-minima/) |
 | [Flujo de caja a 12 meses](modelos/flujo-caja-12-meses/) <br>Línea de crédito que se pide y fecha límite para pedirla, con la caja de doce meses proyectada en tres escenarios. | Modelo | Intermedio | 1.0.0 | [Abrir](https://cfinancial.github.io/Open_blackbox/flujo-caja-12-meses/) |
 | [Límite de crédito por cliente](modelos/limite-credito-cliente/) <br>Monto que se le puede vender a plazo a cada cliente, según su historial de pago y la caja que la empresa asigna a ventas a crédito. | Modelo | Intermedio | 1.0.0 | [Abrir](https://cfinancial.github.io/Open_blackbox/limite-credito-cliente/) |
+| [Probabilidad de quedarse sin caja](modelos/probabilidad-sin-caja/) <br>Simulación de la caja de doce meses en 20.000 escenarios, con la probabilidad de quedar en negativo y la línea de crédito que la reduce a 5% o a 1%. | Modelo | Avanzado | 1.0.0 | [Abrir](https://cfinancial.github.io/Open_blackbox/probabilidad-sin-caja/) |
 | [Punto de reposición](modelos/punto-de-reposicion/) <br>Cantidad por pedir de cada producto, existencia con la que se hace el pedido y caja que queda en inventario con esa regla. | Modelo | Avanzado | 1.0.0 | [Abrir](https://cfinancial.github.io/Open_blackbox/punto-de-reposicion/) |
 
 ### Presupuesto

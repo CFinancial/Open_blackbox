@@ -1,0 +1,17 @@
+{
+  "escenarios": 20000,
+  "semilla": 2028,
+  "caja_inicial": 160000,
+  "caja_minima": 0,
+  "ventas_base": [410000, 395000, 430000, 420000, 440000, 415000, 455000, 430000, 425000, 445000, 470000, 540000],
+  "ventas_previas": [430000, 520000],
+  "variacion_ventas": 0.12,
+  "correlacion_meses": 0.40,
+  "calendario_cobro": [0.30, 0.50, 0.20],
+  "atraso_medio": 0.08,
+  "atraso_concentracion": 12,
+  "costo_variable": 0.62,
+  "gastos_fijos": 134000,
+  "cuota_deuda": 21000,
+  "pagos_especiales": {"7": 95000, "12": 95000}
+}
