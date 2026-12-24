@@ -9,6 +9,7 @@ import pandas as pd
 
 VENTANA = 24          # meses que definen la tendencia (igual que en la hoja Supuestos)
 HISTORIA_MINIMA = 36  # meses de datos antes del primer pronóstico
+MESES_MINIMOS = HISTORIA_MINIMA + 24  # 12 meses para medir todos los tramos y 12 reservados
 TRAMOS = [(1, 3), (4, 6), (7, 12)]
 
 
@@ -57,6 +58,9 @@ def resumen(d):
 
 if __name__ == "__main__":
     v = pd.read_csv("ventas_mensuales.csv", parse_dates=["Mes"])
+    if len(v) < MESES_MINIMOS:
+        raise SystemExit(f"Hay {len(v)} meses de ventas y la prueba necesita al menos {MESES_MINIMOS}. "
+                         "Con menos historia quedan tramos sin pronósticos y el rango no se puede medir.")
     y = (v.Ventas - v.Extraordinario).to_numpy()
     meses = v.Mes.dt.month.to_numpy()
     r = resumen(prueba(y, meses))

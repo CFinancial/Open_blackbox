@@ -3,7 +3,7 @@ tipo: modelo
 tema: tesoreria
 nivel: avanzado
 resumen: Simulación de la caja de doce meses en 20.000 escenarios, con la probabilidad de quedar en negativo y la línea de crédito que la reduce a 5% o a 1%.
-version: 1.0.0
+version: 1.0.1
 fecha: 2026-12-24
 estado: publicado
 licencia: CC-BY-NC-4.0

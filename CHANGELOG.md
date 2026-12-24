@@ -10,6 +10,8 @@ También se agrega la probabilidad de quedarse sin caja (N.º 036), un programa 
 
 Nuevo prompt: calce de vencimientos, que acompaña el video del jueves 24 de diciembre de 2026.
 
+Cinco recursos pasan a la versión 1.0.1 con correcciones: calce de vencimientos (validación por banco), probabilidad de quedarse sin caja (cobro atrasado del mes 1), caja mínima (días hábiles sin movimiento), punto de reposición (ventana de la demanda diaria) y pronóstico de ventas (historia mínima de 60 meses). Las cifras de ejemplo no cambian.
+
 ## 2026-12-21
 
 Dos modelos nuevos de WhiteNotes: límite de crédito por cliente (N.º 012), con su consulta para SQL Server, y caja mínima (N.º 013), con su consulta de Power Query. Los dos libros incluyen una hoja de inicio, sensibilidad con fórmulas y siete pruebas.

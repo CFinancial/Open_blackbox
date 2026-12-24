@@ -20,7 +20,7 @@ Con los valores del video, siete créditos de cuatro bancos dejan cuatro meses b
 |---|---|
 | supuestos | Mes de inicio, cobertura mínima, rutas, tipos de cambio y equivalencias de nombres de banco |
 | cuotas | Una fila por mes, una columna por crédito y el total |
-| consulta | Flujo, cuotas, saldo, cobertura y marca de cada mes |
+| consulta | Flujo, cuotas por banco y en total, saldo, cobertura y marca de cada mes |
 | grafico | Cuotas contra el flujo operativo y contra el flujo dividido por la cobertura mínima |
 | validacion | Total de cuotas por banco, cronogramas contra consulta |
 | filas_sin_leer | Filas que Power Query no pudo interpretar, con su motivo |
@@ -76,6 +76,7 @@ Para el mismo análisis sin Power Query, con el cronograma calculado a partir de
 
 | Versión | Fecha | Cambios |
 |---|---|---|
+| 1.0.1 | 2026-12-24 | La consulta calce conserva una columna por banco, que la hoja validacion necesita para comparar los totales |
 | 1.0.0 | 2026-12-24 | Primera versión publicada |
 
 ---

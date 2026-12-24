@@ -31,7 +31,7 @@ Con los datos de ejemplo, la caja en inventario pasa de USD 569.776 a USD 268.71
 
 ## Cómo se usa
 
-1. **Correr las consultas.** demanda_producto.sql resume la demanda y el plazo de cada producto. La segunda consulta entrega la demanda diaria.
+1. **Correr las consultas.** demanda_producto.sql resume la demanda y el plazo de cada producto. La segunda consulta entrega la demanda diaria. Las dos usan los 365 días que terminan en la fecha @Corte, que se escribe igual en ambas.
 2. **Cargar los datos.** Pegar como valores la primera salida en Productos y la segunda en Demanda, desde B6. Admite 25 productos.
 3. **Fijar los criterios.** Editar en Supuestos el costo de pedir, el de mantener inventario y el nivel de servicio.
 4. **Leer el resultado.** Resultado muestra la caja en inventario y los pedidos de hoy. Politica, la regla de cada producto.
@@ -67,6 +67,7 @@ El modelo decide cada producto por separado. Una aplicación más amplia exige s
 
 | Versión | Fecha | Cambios |
 |---|---|---|
+| 1.0.1 | 2026-12-24 | La consulta de demanda diaria se limita a los 365 días que terminan en la fecha de corte |
 | 1.0.0 | 2026-12-24 | Primera versión publicada |
 
 ---
