@@ -8,6 +8,8 @@ Veintitrés modelos nuevos de WhiteNotes (N.º 014 a 035 y N.º 037), con sus co
 
 También se agrega la probabilidad de quedarse sin caja (N.º 036), un programa en Python que simula la caja de doce meses y calcula la línea de crédito.
 
+Nuevo prompt: calce de vencimientos, que acompaña el video del jueves 24 de diciembre de 2026.
+
 ## 2026-12-21
 
 Dos modelos nuevos de WhiteNotes: límite de crédito por cliente (N.º 012), con su consulta para SQL Server, y caja mínima (N.º 013), con su consulta de Power Query. Los dos libros incluyen una hoja de inicio, sensibilidad con fórmulas y siete pruebas.

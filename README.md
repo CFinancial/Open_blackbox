@@ -44,6 +44,7 @@ Este repositorio reúne las plantillas, los modelos, los prompts y las herramien
 
 | Recurso | Tipo | Nivel | Versión | Link |
 |---|---|---|---|---|
+| [Calce de vencimientos](prompts/calce-de-vencimientos/) <br>Prompt para armar un libro de Excel con Power Query que une los cronogramas de todos los créditos y marca los meses en que el flujo no cubre las cuotas. | Prompt | Intermedio | 1.0.0 | [Abrir](https://cfinancial.github.io/Open_blackbox/calce-de-vencimientos/) |
 | [Comparador de créditos](modelos/comparador-de-creditos/) <br>Costo efectivo anual de hasta cinco ofertas con comisiones, seguros, retenciones y calendarios distintos. | Modelo | Intermedio | 1.0.0 | [Abrir](https://cfinancial.github.io/Open_blackbox/comparador-de-creditos/) |
 | [Cronograma de pagos](modelos/cronograma-de-pagos/) <br>Cuotas de todos los créditos en un solo calendario, con su cobertura mes a mes y el crédito que más rinde prepagar. | Modelo | Intermedio | 1.0.0 | [Abrir](https://cfinancial.github.io/Open_blackbox/cronograma-de-pagos/) |
 | [Holgura de covenants](modelos/holgura-de-covenants/) <br>Caída de EBITDA y deuda nueva que soporta cada covenant del contrato de crédito, en el último cierre y en los cuatro trimestres que siguen. | Modelo | Avanzado | 1.0.0 | [Abrir](https://cfinancial.github.io/Open_blackbox/holgura-de-covenants/) |

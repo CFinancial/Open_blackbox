@@ -1,0 +1,64 @@
+Actúa como analista senior de tesorería, con dominio de Excel y Power Query. Necesito un libro que cruce las cuotas de todos los créditos de la empresa con el flujo operativo proyectado, para decidir qué cuota se reprograma o qué crédito se refinancia antes de que un mes quede sin caja para pagar.
+
+CONTEXTO
+La empresa tiene [7] créditos en [4] bancos. Cada banco entrega su propio cronograma y hoy se revisan por separado, sin una vista de los meses en que vencen varias cuotas juntas. El libro debe mostrar, mes a mes, si el flujo alcanza para pagar el total.
+
+DATOS DE ENTRADA
+1. La carpeta [C:\Tesoreria\cronogramas], con un archivo [.csv] por banco y una fila por cuota. Columnas:
+- [banco]: nombre del banco.
+- [credito]: código del crédito.
+- [fecha]: fecha de vencimiento de la cuota.
+- [capital] e [interes]: montos de la cuota.
+- [moneda]: USD, PEN o CLP.
+2. El archivo [C:\Tesoreria\flujo.xlsx], hoja [flujo], con el [mes] y el [flujo_operativo] proyectado de los próximos [24] meses, en USD, después de impuestos e inversiones y antes de pagar deuda.
+3. Una hoja supuestos dentro del libro, con el mes de inicio, la cobertura mínima, las rutas de los archivos y el tipo de cambio de cada moneda.
+Si las columnas de mis archivos tienen otros nombres, usa los de las filas que pego al final.
+
+CONSULTAS EN POWER QUERY
+Entrega el código M completo de tres consultas, cada una con un nombre de paso claro en español.
+1. cronogramas
+- Lee todos los archivos de la carpeta y los une. Un archivo nuevo se incorpora al actualizar, sin tocar el código.
+- Fechas unificadas: convierte la fecha con la configuración regional [es-PE] y calcula el número de mes, donde 1 es el mes de inicio.
+- Bancos unificados: quita espacios y diferencias de mayúsculas, y corrige los nombres con una tabla de equivalencias en la hoja supuestos.
+- Convertido a USD: suma capital e interés y divide por el tipo de cambio, expresado en unidades de moneda local por USD.
+- Filas sin leer: separa las filas con fecha, monto o moneda que no se pudieron interpretar y las carga en una hoja aparte, con el archivo de origen y el motivo. Ninguna fila se descarta sin quedar registrada.
+2. flujo
+- Lee el flujo proyectado y calcula el mismo número de mes.
+3. calce
+- Agrupado por mes: suma las cuotas de cronogramas por número de mes.
+- Combinado con flujo: parte de los [24] meses del flujo y agrega las cuotas. Un mes sin cuotas queda en cero, no desaparece.
+- Saldo = flujo - cuotas.
+- Cobertura = flujo / cuotas. Queda vacía en los meses sin cuotas.
+
+HOJAS DEL LIBRO
+1. supuestos: entradas con fondo crema.
+2. cuotas: una fila por mes, una columna por crédito y el total con SUMA.
+3. consulta: resultado de calce, con mes, flujo, cuotas, saldo y cobertura, más una columna Marca con la fórmula =SI(Y([@cuotas]>0;[@cobertura]<supuestos!cobertura_minima);"BAJO MÍNIMO";""). Adapta las referencias a los nombres definidos del libro. La comparación usa la cobertura sin redondear.
+4. grafico: columnas con las cuotas de cada mes, una línea con el flujo operativo y una línea punteada con flujo ÷ cobertura mínima. Las columnas de los meses marcados van en otro color.
+5. validacion: total de cuotas por banco en los cronogramas y en la consulta, con su diferencia.
+6. filas_sin_leer: lo que Power Query no pudo interpretar.
+
+REGLA DE REVISIÓN
+Marca un mes cuando su cobertura es menor que [1,2] veces. Debajo de la tabla de la hoja consulta, muestra con fórmulas:
+- cuántos meses quedan marcados y cuál es el primero;
+- el mes con la cobertura más baja y el dinero que falta o sobra en él;
+- la cantidad de meses entre hoy y el primer mes marcado, que es el tiempo disponible para negociar.
+Agrega la lista de créditos con cuota en cada mes marcado, con su banco y su monto.
+
+VALIDACIÓN
+1. El total de cuotas por banco en la consulta es igual a la suma de sus cronogramas, dentro del horizonte de [24] meses. La diferencia debe ser cero.
+2. Las filas leídas más las filas sin leer suman el total de filas de los archivos.
+3. Las cuotas posteriores al mes [24] se informan aparte, con su monto.
+4. Si alguna diferencia no es cero, infórmala en lugar de ajustarla.
+
+FORMA DE LA ENTREGA
+- Primero el código M de las tres consultas, cada una en su propio bloque y lista para pegar en el Editor avanzado.
+- Después las fórmulas de cada hoja, con la celda donde va cada una, en la versión en español de Excel y con punto y coma como separador.
+- Al final, los pasos para armar el libro en orden, desde la hoja supuestos hasta el gráfico.
+- Ninguna ruta, tipo de cambio ni umbral queda escrito dentro del código. Todo se lee de la hoja supuestos.
+- Comentarios breves en español que expliquen la decisión de cada paso.
+
+Antes de escribir el código, confirma en tres líneas cómo vas a tratar los meses sin cuotas, las cuotas vencidas antes del mes de inicio y las monedas sin tipo de cambio en la hoja supuestos.
+
+PRIMERAS FILAS DE MIS ARCHIVOS
+[pegar aquí cinco filas de un cronograma y cinco del flujo, sin nombres ni códigos confidenciales]
