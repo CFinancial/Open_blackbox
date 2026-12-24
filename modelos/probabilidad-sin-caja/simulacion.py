@@ -25,25 +25,25 @@ def ventas(s, rng, n):
 
 def cobros(s, v, rng, n):
     """Reparte cada venta en su calendario y corre una parte un mes más."""
+    if len(s["ventas_previas"]) != 3:
+        sys.exit("ventas_previas necesita los tres meses anteriores, del más antiguo al más reciente")
     previas = np.tile(np.array(s["ventas_previas"], float), (n, 1))
     todas = np.hstack([previas, v])
     a0, a1, a2 = s["calendario_cobro"]
+    # Trece columnas: el mes anterior al horizonte, que deja su atraso en el mes 1, y los doce meses
     esperado = a0 * todas[:, 2:] + a1 * todas[:, 1:-1] + a2 * todas[:, :-2]
     m, c = s["atraso_medio"], s["atraso_concentracion"]
     if m > 0 and c:
         atraso = rng.beta(m * c, (1 - m) * c, size=(n, MESES))
     else:
         atraso = np.full((n, MESES), m)
-    corrido = esperado * atraso
-    entra = esperado - corrido
-    entra[:, 1:] += corrido[:, :-1]
-    entra[:, 0] += m * (a0 * previas[:, 1] + a1 * previas[:, 0] + a2 * previas[:, 0])
-    return entra
+    corrido = esperado * np.hstack([np.full((n, 1), m), atraso])
+    return esperado[:, 1:] - corrido[:, 1:] + corrido[:, :-1]
 
 
 def pagos(s, v, n):
     """Costo variable del mes anterior, gastos fijos, deuda y pagos especiales."""
-    previa = np.full((n, 1), float(s["ventas_previas"][1]))
+    previa = np.full((n, 1), float(s["ventas_previas"][-1]))
     compras = s["costo_variable"] * np.hstack([previa, v[:, :-1]])
     fijo = np.full(MESES, s["gastos_fijos"] + s["cuota_deuda"], float)
     for mes, monto in s["pagos_especiales"].items():

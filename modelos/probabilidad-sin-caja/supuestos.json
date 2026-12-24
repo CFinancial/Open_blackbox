@@ -4,7 +4,7 @@
   "caja_inicial": 160000,
   "caja_minima": 0,
   "ventas_base": [410000, 395000, 430000, 420000, 440000, 415000, 455000, 430000, 425000, 445000, 470000, 540000],
-  "ventas_previas": [430000, 520000],
+  "ventas_previas": [430000, 430000, 520000],
   "variacion_ventas": 0.12,
   "correlacion_meses": 0.40,
   "calendario_cobro": [0.30, 0.50, 0.20],

@@ -25,17 +25,18 @@ Entrega el código M completo de tres consultas, cada una con un nombre de paso 
 2. flujo
 - Lee el flujo proyectado y calcula el mismo número de mes.
 3. calce
-- Agrupado por mes: suma las cuotas de cronogramas por número de mes.
-- Combinado con flujo: parte de los [24] meses del flujo y agrega las cuotas. Un mes sin cuotas queda en cero, no desaparece.
+- Agrupado por mes y banco: suma las cuotas de cronogramas por número de mes, con una columna por banco. Un banco nuevo aparece como columna al actualizar.
+- Combinado con flujo: parte de los [24] meses del flujo y agrega las columnas de los bancos. Un mes sin cuotas queda en cero, no desaparece.
+- Cuotas = suma de las columnas de los bancos.
 - Saldo = flujo - cuotas.
 - Cobertura = flujo / cuotas. Queda vacía en los meses sin cuotas.
 
 HOJAS DEL LIBRO
 1. supuestos: entradas con fondo crema.
 2. cuotas: una fila por mes, una columna por crédito y el total con SUMA.
-3. consulta: resultado de calce, con mes, flujo, cuotas, saldo y cobertura, más una columna Marca con la fórmula =SI(Y([@cuotas]>0;[@cobertura]<supuestos!cobertura_minima);"BAJO MÍNIMO";""). Adapta las referencias a los nombres definidos del libro. La comparación usa la cobertura sin redondear.
+3. consulta: resultado de calce, con mes, flujo, una columna por banco, cuotas, saldo y cobertura, más una columna Marca con la fórmula =SI(Y([@cuotas]>0;[@cobertura]<supuestos!cobertura_minima);"BAJO MÍNIMO";""). Adapta las referencias a los nombres definidos del libro. La comparación usa la cobertura sin redondear.
 4. grafico: columnas con las cuotas de cada mes, una línea con el flujo operativo y una línea punteada con flujo ÷ cobertura mínima. Las columnas de los meses marcados van en otro color.
-5. validacion: total de cuotas por banco en los cronogramas y en la consulta, con su diferencia.
+5. validacion: una fila por banco, con el total de sus cuotas en cronogramas, el total de su columna en la hoja consulta y la diferencia.
 6. filas_sin_leer: lo que Power Query no pudo interpretar.
 
 REGLA DE REVISIÓN

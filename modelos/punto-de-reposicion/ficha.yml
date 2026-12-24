@@ -3,7 +3,7 @@ tipo: modelo
 tema: tesoreria
 nivel: avanzado
 resumen: Cantidad por pedir de cada producto, existencia con la que se hace el pedido y caja que queda en inventario con esa regla.
-version: 1.0.0
+version: 1.0.1
 fecha: 2026-12-24
 estado: publicado
 licencia: CC-BY-NC-4.0

@@ -30,7 +30,7 @@ Con los datos de ejemplo, los próximos 12 meses suman USD 7.427.861. Diciembre 
 
 ## Cómo se usa
 
-1. **Cargar las ventas.** Pegar meses y ventas en Ventas, desde B6, sin saltar meses. Admite de 37 a 96 meses.
+1. **Cargar las ventas.** Pegar meses y ventas en Ventas, desde B6, sin saltar meses. Admite de 60 a 96 meses.
 2. **Marcar lo extraordinario.** Escribir en Extraordinario el monto de un pedido único o una liquidación. El modelo lo resta antes de calcular.
 3. **Correr la prueba histórica.** pronostico.py lee las mismas ventas y entrega prueba_historica.csv. Sus tres filas se pegan en Prueba, en las celdas crema.
 4. **Leer el pronóstico.** Pronostico muestra el valor central, el rango y el mismo mes del año anterior.
@@ -62,7 +62,7 @@ Los estados se leen por su forma: ● cumple, ▲ alerta y ■ incumple.
 | Meses que definen la tendencia | 24. Es un criterio del modelo |
 | Estacionalidad | Un índice por mes, promedio de los años disponibles |
 | Rango | 80%. Deja fuera el 10% más bajo y el 10% más alto de los errores pasados |
-| Historia mínima | 36 meses antes del primer pronóstico de prueba |
+| Historia mínima | 60 meses: 36 antes del primer pronóstico de prueba, 12 para medir el error de todos los tramos y 12 reservados |
 | Monto extraordinario | Lo que no se espera repetir. Lo escribe quien conoce la venta |
 
 Los datos de ejemplo son un juego propio que no corresponde a ninguna empresa (75 meses, de enero de 2021 a marzo de 2027).
@@ -75,6 +75,7 @@ El modelo proyecta la venta total con su propia historia. Una aplicación más a
 
 | Versión | Fecha | Cambios |
 |---|---|---|
+| 1.0.1 | 2026-12-24 | La historia mínima sube de 37 a 60 meses. Con menos, el rango de los meses 4 a 12 quedaba sin medir |
 | 1.0.0 | 2026-12-24 | Primera versión publicada |
 
 ---

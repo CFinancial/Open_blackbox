@@ -3,7 +3,7 @@ tipo: prompt
 tema: financiamiento
 nivel: intermedio
 resumen: Prompt para armar un libro de Excel con Power Query que une los cronogramas de todos los créditos y marca los meses en que el flujo no cubre las cuotas.
-version: 1.0.0
+version: 1.0.1
 fecha: 2026-12-24
 estado: publicado
 licencia: CC-BY-NC-4.0

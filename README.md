@@ -12,11 +12,11 @@ Este repositorio reúne las plantillas, los modelos, los prompts y las herramien
 | Recurso | Tipo | Nivel | Versión | Link |
 |---|---|---|---|---|
 | [Caja a 13 semanas](modelos/caja-13-semanas/) <br>Proyección semanal de caja con el atraso histórico de cada cliente y escenarios de 7 y 14 días adicionales de atraso. | Modelo | Intermedio | 1.0.0 | [Abrir](https://cfinancial.github.io/Open_blackbox/caja-13-semanas/) |
-| [Caja mínima](modelos/caja-minima/) <br>Dinero que se mantiene disponible según la variación diaria del flujo y los días que tarda la empresa en conseguir fondos. | Modelo | Intermedio | 1.0.0 | [Abrir](https://cfinancial.github.io/Open_blackbox/caja-minima/) |
+| [Caja mínima](modelos/caja-minima/) <br>Dinero que se mantiene disponible según la variación diaria del flujo y los días que tarda la empresa en conseguir fondos. | Modelo | Intermedio | 1.0.1 | [Abrir](https://cfinancial.github.io/Open_blackbox/caja-minima/) |
 | [Flujo de caja a 12 meses](modelos/flujo-caja-12-meses/) <br>Línea de crédito que se pide y fecha límite para pedirla, con la caja de doce meses proyectada en tres escenarios. | Modelo | Intermedio | 1.0.0 | [Abrir](https://cfinancial.github.io/Open_blackbox/flujo-caja-12-meses/) |
 | [Límite de crédito por cliente](modelos/limite-credito-cliente/) <br>Monto que se le puede vender a plazo a cada cliente, según su historial de pago y la caja que la empresa asigna a ventas a crédito. | Modelo | Intermedio | 1.0.0 | [Abrir](https://cfinancial.github.io/Open_blackbox/limite-credito-cliente/) |
-| [Probabilidad de quedarse sin caja](modelos/probabilidad-sin-caja/) <br>Simulación de la caja de doce meses en 20.000 escenarios, con la probabilidad de quedar en negativo y la línea de crédito que la reduce a 5% o a 1%. | Modelo | Avanzado | 1.0.0 | [Abrir](https://cfinancial.github.io/Open_blackbox/probabilidad-sin-caja/) |
-| [Punto de reposición](modelos/punto-de-reposicion/) <br>Cantidad por pedir de cada producto, existencia con la que se hace el pedido y caja que queda en inventario con esa regla. | Modelo | Avanzado | 1.0.0 | [Abrir](https://cfinancial.github.io/Open_blackbox/punto-de-reposicion/) |
+| [Probabilidad de quedarse sin caja](modelos/probabilidad-sin-caja/) <br>Simulación de la caja de doce meses en 20.000 escenarios, con la probabilidad de quedar en negativo y la línea de crédito que la reduce a 5% o a 1%. | Modelo | Avanzado | 1.0.1 | [Abrir](https://cfinancial.github.io/Open_blackbox/probabilidad-sin-caja/) |
+| [Punto de reposición](modelos/punto-de-reposicion/) <br>Cantidad por pedir de cada producto, existencia con la que se hace el pedido y caja que queda en inventario con esa regla. | Modelo | Avanzado | 1.0.1 | [Abrir](https://cfinancial.github.io/Open_blackbox/punto-de-reposicion/) |
 
 ### Presupuesto
 
@@ -44,7 +44,7 @@ Este repositorio reúne las plantillas, los modelos, los prompts y las herramien
 
 | Recurso | Tipo | Nivel | Versión | Link |
 |---|---|---|---|---|
-| [Calce de vencimientos](prompts/calce-de-vencimientos/) <br>Prompt para armar un libro de Excel con Power Query que une los cronogramas de todos los créditos y marca los meses en que el flujo no cubre las cuotas. | Prompt | Intermedio | 1.0.0 | [Abrir](https://cfinancial.github.io/Open_blackbox/calce-de-vencimientos/) |
+| [Calce de vencimientos](prompts/calce-de-vencimientos/) <br>Prompt para armar un libro de Excel con Power Query que une los cronogramas de todos los créditos y marca los meses en que el flujo no cubre las cuotas. | Prompt | Intermedio | 1.0.1 | [Abrir](https://cfinancial.github.io/Open_blackbox/calce-de-vencimientos/) |
 | [Comparador de créditos](modelos/comparador-de-creditos/) <br>Costo efectivo anual de hasta cinco ofertas con comisiones, seguros, retenciones y calendarios distintos. | Modelo | Intermedio | 1.0.0 | [Abrir](https://cfinancial.github.io/Open_blackbox/comparador-de-creditos/) |
 | [Cronograma de pagos](modelos/cronograma-de-pagos/) <br>Cuotas de todos los créditos en un solo calendario, con su cobertura mes a mes y el crédito que más rinde prepagar. | Modelo | Intermedio | 1.0.0 | [Abrir](https://cfinancial.github.io/Open_blackbox/cronograma-de-pagos/) |
 | [Holgura de covenants](modelos/holgura-de-covenants/) <br>Caída de EBITDA y deuda nueva que soporta cada covenant del contrato de crédito, en el último cierre y en los cuatro trimestres que siguen. | Modelo | Avanzado | 1.0.0 | [Abrir](https://cfinancial.github.io/Open_blackbox/holgura-de-covenants/) |
@@ -63,7 +63,7 @@ Este repositorio reúne las plantillas, los modelos, los prompts y las herramien
 
 | Recurso | Tipo | Nivel | Versión | Link |
 |---|---|---|---|---|
-| [Pronóstico de ventas](modelos/pronostico-de-ventas/) <br>Venta esperada de cada uno de los próximos 12 meses, con un valor bajo y uno alto medidos con el error de los pronósticos anteriores. | Modelo | Intermedio | 1.0.0 | [Abrir](https://cfinancial.github.io/Open_blackbox/pronostico-de-ventas/) |
+| [Pronóstico de ventas](modelos/pronostico-de-ventas/) <br>Venta esperada de cada uno de los próximos 12 meses, con un valor bajo y uno alto medidos con el error de los pronósticos anteriores. | Modelo | Intermedio | 1.0.1 | [Abrir](https://cfinancial.github.io/Open_blackbox/pronostico-de-ventas/) |
 | [Tres estados conectados](modelos/tres-estados/) <br>Estado de resultados, balance y flujo de efectivo proyectados mes a mes, con la línea de crédito que hace falta para cumplir el plan de ventas. | Modelo | Avanzado | 1.0.0 | [Abrir](https://cfinancial.github.io/Open_blackbox/tres-estados/) |
 
 ### Control

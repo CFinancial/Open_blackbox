@@ -39,7 +39,7 @@ Con los datos de ejemplo, el flujo proyectado no baja de USD 102.580 y la probab
 | escenarios, semilla | Cantidad de escenarios y número que permite repetir el mismo resultado |
 | caja_inicial, caja_minima | Saldo de partida y nivel bajo el cual se cuenta que falta caja |
 | ventas_base | Ventas presupuestadas de los doce meses |
-| ventas_previas | Ventas de los dos meses anteriores, de la más antigua a la más reciente |
+| ventas_previas | Ventas de los tres meses anteriores, de la más antigua a la más reciente |
 | variacion_ventas | Variación de las ventas frente al presupuesto. 0.12 equivale a 12% |
 | correlacion_meses | Cuánto se parecen los meses de un mismo año, de 0 a 1 |
 | calendario_cobro | Parte que se cobra en el mes de la venta, al mes siguiente y a los dos meses. Suma 1 |
@@ -73,6 +73,7 @@ La correlación igual entre meses es una simplificación, porque dos meses segui
 
 | Versión | Fecha | Cambios |
 |---|---|---|
+| 1.0.1 | 2026-12-24 | ventas_previas pide tres meses en lugar de dos, para calcular completo el cobro atrasado que entra en el mes 1. Las cifras del ejemplo no cambian |
 | 1.0.0 | 2026-12-24 | Primera versión publicada |
 
 ---

@@ -10,7 +10,7 @@ Acompaña la edición N.º 013 de WhiteNotes.
 
 ## Qué resuelve
 
-La consulta une los extractos de los bancos, quita los traspasos entre cuentas y deja una fila por día. El libro calcula, para cada ventana de días hábiles, el punto más bajo que alcanza el flujo acumulado, y fija la reserva en la caída que cubre el porcentaje de ventanas elegido.
+La consulta une los extractos de los bancos, quita los traspasos entre cuentas y deja una fila por día hábil, también cuando no hubo movimientos. El libro calcula, para cada ventana de días hábiles, el punto más bajo que alcanza el flujo acumulado, y fija la reserva en la caída que cubre el porcentaje de ventanas elegido.
 
 La caja requerida de cada día es esa reserva más los pagos con fecha conocida de los días siguientes. Al compararla con el saldo se ven los días que la empresa quedó por debajo y el dinero que estuvo disponible para otro uso.
 
@@ -21,7 +21,7 @@ Con los datos de ejemplo, la reserva es de USD 160.379 y la caja requerida prome
 | Hoja | Contenido |
 |---|---|
 | Inicio | Qué decide el modelo, cómo se usa, contenido de cada hoja y estado de las pruebas |
-| Supuestos | Cobertura, días para conseguir fondos, saldo inicial, pagos con fecha conocida y carpeta de los extractos |
+| Supuestos | Cobertura, días para conseguir fondos, saldo inicial, pagos con fecha conocida, carpeta de los extractos y feriados |
 | Diario | Salida de la consulta, hasta 520 días, con la caja requerida y el saldo de cada día |
 | Reserva | Percentil, reserva y prueba histórica |
 | Resultado | Cifras principales, últimos doce meses con su estado y gráfico del saldo |
@@ -32,13 +32,13 @@ Con los datos de ejemplo, la reserva es de USD 160.379 y la caja requerida prome
 ## Cómo se usa
 
 1. Guardar en una carpeta un archivo .csv por banco, con las columnas Fecha (AAAA-MM-DD), Concepto y Monto. Los cobros van en positivo y los pagos en negativo.
-2. Escribir la ruta de la carpeta y los conceptos con fecha conocida en la hoja Supuestos.
+2. Escribir la ruta de la carpeta, los conceptos con fecha conocida y los feriados del período en la hoja Supuestos.
 3. Crear en Power Query una consulta en blanco, pegar `consulta_diario.m` en el Editor avanzado y cargar el resultado en una hoja nueva.
 4. Pegar ese resultado como valores en la hoja Diario, desde la celda B6.
-5. Editar los supuestos y escribir en la hoja Pruebas el saldo final y los días de los extractos.
+5. Editar los supuestos y escribir en la hoja Pruebas el saldo final de los extractos.
 6. Leer la reserva y los meses por debajo en la hoja Resultado.
 
-Los traspasos entre cuentas propias llevan el concepto «Traspaso entre cuentas», que es el que la consulta quita. Las siete pruebas deben mostrar «Cumple».
+Los traspasos entre cuentas propias llevan el concepto «Traspaso entre cuentas», que es el que la consulta quita. Un movimiento en fin de semana o feriado pasa al día hábil siguiente. Las siete pruebas deben mostrar «Cumple».
 
 El libro requiere Excel 2019 o posterior.
 
@@ -75,6 +75,7 @@ El modelo trabaja con una sola moneda y con dinero que se mueve libremente entre
 
 | Versión | Fecha | Cambios |
 |---|---|---|
+| 1.0.1 | 2026-12-24 | La consulta agrega los días hábiles sin movimiento y el libro incluye los feriados. Las cifras del ejemplo no cambian |
 | 1.0.0 | 2026-12-21 | Primera versión publicada |
 
 ---
