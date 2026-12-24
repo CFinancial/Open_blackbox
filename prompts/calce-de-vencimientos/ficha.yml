@@ -1,0 +1,15 @@
+titulo: Calce de vencimientos
+tipo: prompt
+tema: financiamiento
+nivel: intermedio
+resumen: Prompt para armar un libro de Excel con Power Query que une los cronogramas de todos los créditos y marca los meses en que el flujo no cubre las cuotas.
+version: 1.0.0
+fecha: 2026-12-24
+estado: publicado
+licencia: CC-BY-NC-4.0
+archivos:
+  - prompt_calce-de-vencimientos.txt
+enlaces:
+  linkedin:
+  newsletter:
+  artefacto:
