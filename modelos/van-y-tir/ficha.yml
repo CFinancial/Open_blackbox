@@ -1,0 +1,16 @@
+titulo: VAN y TIR
+tipo: modelo
+tema: valoracion
+nivel: basico
+resumen: Elección entre dos proyectos que compiten por el mismo presupuesto, con la tasa en que cambia la decisión.
+version: 1.0.0
+fecha: 2026-12-24
+estado: publicado
+licencia: CC-BY-NC-4.0
+archivos:
+  - WhiteNotes_021_van-y-tir.xlsx
+  - van_tir.py
+enlaces:
+  linkedin:
+  newsletter:
+  artefacto:

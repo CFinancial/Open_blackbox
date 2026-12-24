@@ -1,0 +1,16 @@
+titulo: Punto de reposición
+tipo: modelo
+tema: tesoreria
+nivel: avanzado
+resumen: Cantidad por pedir de cada producto, existencia con la que se hace el pedido y caja que queda en inventario con esa regla.
+version: 1.0.0
+fecha: 2026-12-24
+estado: publicado
+licencia: CC-BY-NC-4.0
+archivos:
+  - WhiteNotes_017_punto-de-reposicion.xlsx
+  - demanda_producto.sql
+enlaces:
+  linkedin:
+  newsletter:
+  artefacto:

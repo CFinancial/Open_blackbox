@@ -1,0 +1,16 @@
+titulo: Precio, volumen y mezcla
+tipo: modelo
+tema: control
+nivel: intermedio
+resumen: Reparto del cambio del margen entre volumen, mezcla, precio, costo y catálogo, con el efecto de cada producto.
+version: 1.0.0
+fecha: 2026-12-24
+estado: publicado
+licencia: CC-BY-NC-4.0
+archivos:
+  - WhiteNotes_016_precio-volumen-mezcla.xlsx
+  - medidas_pvm.dax
+enlaces:
+  linkedin:
+  newsletter:
+  artefacto:

@@ -1,0 +1,49 @@
+// WhiteNotes N.º 029 · BlackMint · Clasificación ABC de inventario
+// Tablas: Articulos (hoja Artículos) y Clases, con tres filas: Clase, Desde, Hasta y Dias objetivo.
+//   A | 0    | 0.80 | 30
+//   B | 0.80 | 0.95 | 45
+//   C | 0.95 | 2    | 60
+// Clases no se relaciona con Articulos. La clase se calcula en cada consulta.
+
+Consumo = SUMX ( Articulos, Articulos[Costo unitario] * Articulos[Consumo anual (unidades)] )
+
+Inventario = SUMX ( Articulos, Articulos[Costo unitario] * Articulos[Inventario (unidades)] )
+
+Dias de inventario = DIVIDE ( [Inventario], [Consumo] ) * 360
+
+Consumo previo =
+VAR Actual = [Consumo]
+VAR Codigo = SELECTEDVALUE ( Articulos[Código] )
+VAR Mayores =
+    FILTER (
+        ALLSELECTED ( Articulos[Código] ),
+        [Consumo] > Actual || ( [Consumo] = Actual && Articulos[Código] < Codigo )
+    )
+RETURN
+    DIVIDE (
+        SUMX ( Mayores, [Consumo] ),
+        CALCULATE ( [Consumo], ALLSELECTED ( Articulos ) )
+    ) + 0
+
+Clase =
+VAR Previo = [Consumo previo]
+RETURN
+    IF (
+        HASONEVALUE ( Articulos[Código] ),
+        MAXX ( FILTER ( Clases, Previo >= Clases[Desde] && Previo < Clases[Hasta] ), Clases[Clase] )
+    )
+
+Inventario por clase =
+SUMX (
+    FILTER ( VALUES ( Articulos[Código] ), [Clase] IN VALUES ( Clases[Clase] ) ),
+    [Inventario]
+)
+
+Exceso =
+SUMX (
+    VALUES ( Articulos[Código] ),
+    VAR Letra = [Clase]
+    VAR Dias = MAXX ( FILTER ( Clases, Clases[Clase] = Letra ), Clases[Dias objetivo] )
+    RETURN
+        MAX ( 0, [Inventario] - [Consumo] / 360 * Dias )
+)

@@ -1,0 +1,16 @@
+titulo: Precio con descuento
+tipo: modelo
+tema: precios
+nivel: intermedio
+resumen: Descuento de cada producto en una campaña, según su margen y la respuesta de las unidades a los descuentos anteriores.
+version: 1.0.0
+fecha: 2026-12-24
+estado: publicado
+licencia: CC-BY-NC-4.0
+archivos:
+  - WhiteNotes_028_precio-con-descuento.xlsx
+  - elasticidad.py
+enlaces:
+  linkedin:
+  newsletter:
+  artefacto:

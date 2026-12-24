@@ -1,0 +1,62 @@
+// WhiteNotes N.º 032 · BlackMint · Estado de resultados contra presupuesto
+// Tablas: Real y Presupuesto (Fecha, Cuenta, Centro, Monto), Cuentas (Cuenta, Nombre, Orden, Signo),
+//         Centros (Centro), Calendario (Fecha, Año, Mes) y Estructura (Orden, Linea, Tipo).
+// Relaciones de uno a muchos: Calendario[Fecha], Cuentas[Cuenta] y Centros[Centro] filtran a Real y a Presupuesto.
+// Estructura no se relaciona con ninguna tabla. Se ordena la columna Linea por Orden.
+// Los montos se cargan en positivo. El signo está en Cuentas: 1 suma a la utilidad y -1 la resta.
+
+Umbral monto = 10000
+
+Umbral porcentaje = 0.05
+
+Cierre = EOMONTH ( CALCULATE ( MAX ( Real[Fecha] ), REMOVEFILTERS () ), 0 )
+
+Monto real = SUMX ( Cuentas, CALCULATE ( SUM ( Real[Monto] ) ) * Cuentas[Signo] )
+
+Monto presupuesto = SUMX ( Cuentas, CALCULATE ( SUM ( Presupuesto[Monto] ) ) * Cuentas[Signo] )
+
+Linea real =
+VAR Orden = SELECTEDVALUE ( Estructura[Orden] )
+VAR Tipo = SELECTEDVALUE ( Estructura[Tipo] )
+RETURN
+    SWITCH (
+        TRUE (),
+        Tipo = "Línea", CALCULATE ( [Monto real], KEEPFILTERS ( Cuentas[Orden] = Orden ) ),
+        Tipo = "Subtotal" && NOT ISINSCOPE ( Cuentas[Nombre] ), CALCULATE ( [Monto real], KEEPFILTERS ( Cuentas[Orden] <= Orden ) )
+    )
+
+Linea presupuesto =
+VAR Orden = SELECTEDVALUE ( Estructura[Orden] )
+VAR Tipo = SELECTEDVALUE ( Estructura[Tipo] )
+RETURN
+    SWITCH (
+        TRUE (),
+        Tipo = "Línea", CALCULATE ( [Monto presupuesto], KEEPFILTERS ( Cuentas[Orden] = Orden ) ),
+        Tipo = "Subtotal" && NOT ISINSCOPE ( Cuentas[Nombre] ), CALCULATE ( [Monto presupuesto], KEEPFILTERS ( Cuentas[Orden] <= Orden ) )
+    )
+
+Acumulado real =
+VAR Corte = MIN ( MAX ( Calendario[Fecha] ), [Cierre] )
+RETURN
+    CALCULATE (
+        [Linea real],
+        FILTER ( ALL ( Calendario ), Calendario[Año] = YEAR ( Corte ) && Calendario[Fecha] <= Corte )
+    )
+
+Acumulado presupuesto =
+VAR Corte = MIN ( MAX ( Calendario[Fecha] ), [Cierre] )
+RETURN
+    CALCULATE (
+        [Linea presupuesto],
+        FILTER ( ALL ( Calendario ), Calendario[Año] = YEAR ( Corte ) && Calendario[Fecha] <= Corte )
+    )
+
+Desvio = [Acumulado real] - [Acumulado presupuesto]
+
+Desvio % = DIVIDE ( [Desvio], ABS ( [Acumulado presupuesto] ) )
+
+Lectura =
+VAR D = [Desvio]
+VAR Pasa = ABS ( D ) >= [Umbral monto] && ABS ( [Desvio %] ) >= [Umbral porcentaje]
+RETURN
+    SWITCH ( TRUE (), ISBLANK ( D ), BLANK (), Pasa && D > 0, "Revisar, a favor", Pasa, "Revisar, en contra", "Dentro del rango" )

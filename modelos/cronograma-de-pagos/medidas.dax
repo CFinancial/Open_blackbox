@@ -1,0 +1,38 @@
+// WhiteNotes N.º 027 · BlackMint · Cronograma de pagos
+// Tablas: Creditos (hoja Créditos), Cronograma (hoja Cronograma, sin filas vacías) y Meses (hoja Meses).
+// Relaciones: Cronograma[N.º] -> Creditos[N.º] y Cronograma[Mes] -> Meses[Mes], las dos de varios a uno.
+// Creditos necesita una columna N.º con la posición de cada crédito. En Meses se carga solo Mes y Flujo disponible.
+
+Cuotas = SUM ( Cronograma[Cuota total (S/)] )
+
+Capital = SUM ( Cronograma[Capital (S/)] )
+
+Interes = SUM ( Cronograma[Interés (S/)] )
+
+Flujo = SUM ( Meses[Flujo disponible] )
+
+Cobertura = DIVIDE ( [Flujo], [Cuotas] )
+
+Corte = CALCULATE ( EOMONTH ( MIN ( Meses[Mes] ), -1 ), REMOVEFILTERS ( Meses ) )
+
+Capital doce meses =
+VAR Fin = EOMONTH ( [Corte], 12 )
+RETURN
+    CALCULATE ( [Capital], REMOVEFILTERS ( Meses ), Meses[Mes] <= Fin )
+
+Saldo de la deuda =
+VAR Hasta = MAX ( Meses[Mes] )
+VAR Total = CALCULATE ( [Capital], REMOVEFILTERS ( Meses ) )
+VAR Pagado = CALCULATE ( [Capital], REMOVEFILTERS ( Meses ), Meses[Mes] <= Hasta )
+RETURN
+    Total - Pagado
+
+Meses que no alcanzan =
+VAR Fin = EOMONTH ( [Corte], 12 )
+RETURN
+    COUNTROWS (
+        FILTER (
+            CALCULATETABLE ( VALUES ( Meses[Mes] ), Meses[Mes] <= Fin ),
+            [Cuotas] > 0 && [Cobertura] < 1
+        )
+    )

@@ -1,0 +1,16 @@
+titulo: Flujo de efectivo, método indirecto
+tipo: modelo
+tema: control
+nivel: avanzado
+resumen: Estado de flujos de efectivo armado desde los asientos, con el paso de la utilidad neta a la caja.
+version: 1.0.0
+fecha: 2026-12-24
+estado: publicado
+licencia: CC-BY-NC-4.0
+archivos:
+  - WhiteNotes_031_flujo-de-efectivo-metodo-indirecto.xlsx
+  - saldos_y_movimientos.sql
+enlaces:
+  linkedin:
+  newsletter:
+  artefacto:

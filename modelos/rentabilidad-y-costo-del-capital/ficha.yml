@@ -1,0 +1,15 @@
+titulo: Rentabilidad y costo del capital
+tipo: modelo
+tema: valoracion
+nivel: avanzado
+resumen: ROE, ROA y ROIC frente al costo de cada capital, con el margen que falta y la línea de negocio que lo explica.
+version: 1.0.0
+fecha: 2026-12-24
+estado: publicado
+licencia: CC-BY-NC-4.0
+archivos:
+  - WhiteNotes_030_roe-roa-roic-wacc.xlsx
+enlaces:
+  linkedin:
+  newsletter:
+  artefacto:

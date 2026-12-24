@@ -1,0 +1,43 @@
+// Medidas para Power BI sobre la tabla Tablero del libro WhiteNotes_015_holgura-de-covenants.xlsx.
+// En Tablero, la columna Cierre se ordena por la columna Orden.
+
+Valor del covenant = SUM ( Tablero[Valor] )
+
+Límite del covenant = MAX ( Tablero[Limite] )
+
+Holgura mínima = MIN ( Tablero[Holgura] )
+
+Mediciones incumplidas =
+CALCULATE ( COUNTROWS ( Tablero ), Tablero[Holgura] < 0 ) + 0
+
+Covenant más exigente =
+VAR Menor = [Holgura mínima]
+RETURN
+    CONCATENATEX (
+        FILTER ( Tablero, Tablero[Holgura] = Menor ),
+        Tablero[Covenant] & " (" & Tablero[Cierre] & ")",
+        ", "
+    )
+
+Estado =
+VAR H = [Holgura mínima]
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( H ), BLANK (),
+        H < 0, "■ Incumple",
+        H < 0.10, "▲ Alerta",
+        "● Cumple"
+    )
+
+Color del estado =
+VAR H = [Holgura mínima]
+RETURN
+    SWITCH ( TRUE (), H < 0, "#C62828", H < 0.10, "#B26A00", "#2E7D32" )
+
+Cambio de la holgura en un año =
+VAR Actual = MAX ( Tablero[Orden] )
+VAR Hoy = CALCULATE ( [Holgura mínima], Tablero[Orden] = Actual )
+VAR Antes = CALCULATE ( [Holgura mínima], REMOVEFILTERS ( Tablero[Cierre] ), Tablero[Orden] = Actual - 4 )
+RETURN
+    IF ( Actual > 4, Hoy - Antes )

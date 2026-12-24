@@ -1,0 +1,16 @@
+titulo: CAC y LTV por canal
+tipo: modelo
+tema: control
+nivel: intermedio
+resumen: Costo de conseguir un cliente, margen que deja y gasto máximo por cliente en cada canal de venta.
+version: 1.0.0
+fecha: 2026-12-24
+estado: publicado
+licencia: CC-BY-NC-4.0
+archivos:
+  - WhiteNotes_022_cac-y-ltv.xlsx
+  - cac_ltv.sql
+enlaces:
+  linkedin:
+  newsletter:
+  artefacto:

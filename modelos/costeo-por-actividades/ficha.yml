@@ -1,0 +1,15 @@
+titulo: Costeo por actividades
+tipo: modelo
+tema: costos
+nivel: intermedio
+resumen: Margen y precio mínimo de cada producto cuando los costos indirectos se reparten por el trabajo que exige cada uno.
+version: 1.0.0
+fecha: 2026-12-24
+estado: publicado
+licencia: CC-BY-NC-4.0
+archivos:
+  - WhiteNotes_033_costeo-por-actividades.xlsx
+enlaces:
+  linkedin:
+  newsletter:
+  artefacto:

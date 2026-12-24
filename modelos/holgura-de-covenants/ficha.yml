@@ -1,0 +1,16 @@
+titulo: Holgura de covenants
+tipo: modelo
+tema: financiamiento
+nivel: avanzado
+resumen: Caída de EBITDA y deuda nueva que soporta cada covenant del contrato de crédito, en el último cierre y en los cuatro trimestres que siguen.
+version: 1.0.0
+fecha: 2026-12-24
+estado: publicado
+licencia: CC-BY-NC-4.0
+archivos:
+  - WhiteNotes_015_holgura-de-covenants.xlsx
+  - medidas_covenants.dax
+enlaces:
+  linkedin:
+  newsletter:
+  artefacto:
