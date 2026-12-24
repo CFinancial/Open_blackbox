@@ -62,7 +62,7 @@ OBLIGATORIOS = ["titulo", "tipo", "tema", "nivel", "resumen", "version", "fecha"
 SLUG = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 VERSION = re.compile(r"^\d+\.\d+\.\d+$")
 INICIO, FIN = "<!-- catalogo:inicio -->", "<!-- catalogo:fin -->"
-ETIQUETAS_ARCHIVO = {".py": "Descargar el script", ".xlsx": "Descargar el Excel", ".xlsm": "Descargar el Excel", ".pdf": "Descargar el PDF", ".csv": "Descargar los datos", ".txt": "Descargar el prompt", ".sql": "Descargar la consulta", ".m": "Descargar la consulta", ".pq": "Descargar la consulta", ".dax": "Descargar las medidas"}
+ETIQUETAS_ARCHIVO = {".py": "Descargar el script", ".xlsx": "Descargar el Excel", ".xlsm": "Descargar el Excel", ".pdf": "Descargar el PDF", ".csv": "Descargar los datos", ".txt": "Descargar el prompt", ".sql": "Descargar la consulta", ".m": "Descargar la consulta", ".pq": "Descargar la consulta", ".dax": "Descargar las medidas", ".json": "Descargar los supuestos"}
 PRINCIPAL = {"modelo": "Descargar el modelo", "plantilla-excel": "Descargar la plantilla", "prompt": "Descargar el prompt", "herramienta-web": "Descargar la herramienta", "estandar": "Descargar el documento"}
 
 
